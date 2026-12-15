@@ -17390,6 +17390,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       leadHint: "\uB204\uB974\uBA74 \uC790\uC138\uD788 \uBCFC \uC218 \uC788\uC5B4\uC694.",
       /** 큰 사진 넘김에서 몇 번째 장인지(화면 읽기 — 점은 꾸밈) */
       heroPosition: (at4, total) => `${total}\uC7A5 \uC911 ${at4}\uBC88\uC9F8`,
+      /** 큰 사진 아래 점을 누르면 그 장으로(창업자 의견 2026-12-15 '넘어가면 다시 누르면 그전으로 갈 수 있게') */
+      heroDotLabel: (at4, total) => `${total}\uC7A5 \uC911 ${at4}\uBC88\uC9F8 \uC0AC\uC9C4 \uBCF4\uAE30`,
       /** 왼쪽 위 글자 로고(그림, Wordmark.tsx)의 화면 읽기 이름 */
       wordmarkLabel: "\uAD7F\uB370\uC774",
       savedShortcut: "\uCC1C \uBAA9\uB85D \uBCF4\uAE30",
@@ -31301,18 +31303,32 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
           })
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(View, { style: styles7.dots, accessible: false, importantForAccessibility: "no-hide-descendants", testID: testID ? `${testID}-dots` : void 0, children: items.map((item, i) => /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
-        View,
-        {
-          style: [styles7.dot, i === index ? [styles7.dotOn, { backgroundColor: palette.text }] : { backgroundColor: palette.separator }],
-          testID: testID && i === index ? `${testID}-dot-on` : void 0
-        },
-        keyOf4(item)
-      )) })
+      /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(View, { style: styles7.dots, testID: testID ? `${testID}-dots` : void 0, children: items.map((item, i) => {
+        const on = i === index;
+        return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
+          Pressable,
+          {
+            onPress: () => {
+              if (!on) place(i + 1, !reduceMotion);
+            },
+            style: styles7.dotHit,
+            hitSlop: DOT_SLOP,
+            accessibilityRole: "button",
+            accessibilityLabel: ko.home.heroDotLabel(i + 1, n),
+            accessibilityState: { selected: on },
+            testID: testID ? on ? `${testID}-dot-on` : `${testID}-dot-${i}` : void 0,
+            children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(View, { style: [styles7.dot, on ? [styles7.dotOn, { backgroundColor: palette.text }] : { backgroundColor: palette.separator }] })
+          },
+          keyOf4(item)
+        );
+      }) })
     ] });
   }
+  var DOT_HIT_H = 24;
+  var DOT_SLOP = { top: (minTouch - DOT_HIT_H) / 2, bottom: (minTouch - DOT_HIT_H) / 2, left: 0, right: 0 };
   var styles7 = StyleSheet.create({
-    dots: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: DOT2, paddingTop: space.sm },
+    dots: { flexDirection: "row", justifyContent: "center", alignItems: "center", paddingTop: space.xs },
+    dotHit: { height: DOT_HIT_H, paddingHorizontal: space.xs + 2, alignItems: "center", justifyContent: "center" },
     dot: { width: DOT2, height: DOT2, borderRadius: DOT2 / 2 },
     dotOn: { width: DOT2 * 3 }
   });
