@@ -14,7 +14,14 @@ input::placeholder,textarea::placeholder{color:#9a908a;}
 </style></head><body>
 <div id="try-bar">굿데이 체험판 · 예시 가게예요. 실제 주문·결제는 되지 않아요</div>
 <div id="root"></div>
-<script>window.__pvTry=true;</script>
+<script>window.__pvTry=true;
+// 컴퓨터(마우스)에서도 옆으로 넘기는 줄을 끌어서 넘기게(휴대폰은 손가락으로 원래 넘어간다). 끈 뒤의 눌림은 무시해서 잘못 열리지 않게.
+(function(){if('ontouchstart' in window||navigator.maxTouchPoints>0)return;var el=null,sx=0,sl=0,moved=false;
+document.addEventListener('mousedown',function(e){var t=e.target.closest&&e.target.closest('[data-scroll="x"]');if(!t||e.button!==0)return;el=t;sx=e.clientX;sl=t.scrollLeft;moved=false;t.style.scrollSnapType='none';t.style.scrollBehavior='auto';});
+document.addEventListener('mousemove',function(e){if(!el)return;var dx=e.clientX-sx;if(Math.abs(dx)>5)moved=true;if(moved){el.scrollLeft=sl-dx;e.preventDefault();}});
+document.addEventListener('mouseup',function(){if(!el)return;var t=el;el=null;var paging=t.hasAttribute('data-paging');t.style.scrollBehavior='smooth';if(paging){var w=t.clientWidth,p=Math.round(t.scrollLeft/w);t.scrollTo({left:p*w,behavior:'smooth'});setTimeout(function(){t.style.scrollSnapType='x mandatory';},400);}else{t.style.scrollSnapType='';}});
+document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);})();
+</script>
 <script>var process = globalThis.process || { env: {} };
 "use strict";
 (() => {
