@@ -16343,12 +16343,44 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     const root = document.getElementById("phone") || document.body;
     return (0, import_react_dom.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { position: "absolute", inset: 0, zIndex: 50, display: "flex", flexDirection: "column", background: transparent ? "transparent" : "#000" }, children }), root);
   }
+  var ENTER_HINT = { search: "search", done: "done", go: "go", next: "next", send: "send" };
+  var INPUT_MODE = { "number-pad": "numeric", numeric: "numeric", "decimal-pad": "decimal", "phone-pad": "tel", "email-address": "email" };
   var TextInput = (0, import_react2.forwardRef)(function TextInput2(props, fref) {
     const env2 = (0, import_react2.useContext)(PreviewEnv);
-    const { style, value, onChangeText, placeholder, multiline, placeholderTextColor, maxLength, editable = true } = props;
-    const css = { ...toCss(style, { isText: true, fontScale: env2.fontScale }), border: "none", outline: "none", background: "transparent", resize: "none", fontFamily: "Pretendard", boxSizing: "border-box" };
+    const { style, value, onChangeText, placeholder, multiline, placeholderTextColor, maxLength, editable = true, onSubmitEditing, returnKeyType, keyboardType, autoFocus } = props;
+    const css = { minWidth: 0, ...toCss(style, { isText: true, fontScale: env2.fontScale }), border: "none", outline: "none", background: "transparent", resize: "none", fontFamily: "Pretendard", boxSizing: "border-box" };
     const Tag = multiline ? "textarea" : "input";
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Tag, { ref: fref, ...a11y(props), style: css, value, placeholder, maxLength, disabled: !editable, onChange: (e) => onChangeText && onChangeText(e.target.value), "data-ph": placeholderTextColor });
+    const field = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      Tag,
+      {
+        ref: fref,
+        ...a11y(props),
+        style: css,
+        value,
+        placeholder,
+        maxLength,
+        disabled: !editable,
+        autoFocus,
+        enterKeyHint: ENTER_HINT[returnKeyType],
+        inputMode: INPUT_MODE[keyboardType],
+        onChange: (e) => onChangeText && onChangeText(e.target.value),
+        "data-ph": placeholderTextColor
+      }
+    );
+    if (multiline) return field;
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      "form",
+      {
+        action: ".",
+        style: { display: "contents" },
+        onSubmit: (e) => {
+          e.preventDefault();
+          const el = e.currentTarget.querySelector("input");
+          if (onSubmitEditing) onSubmitEditing({ nativeEvent: { text: el ? el.value : value ?? "" } });
+        },
+        children: field
+      }
+    );
   });
   function ActivityIndicator({ color }) {
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { width: 20, height: 20, borderRadius: 10, border: `2px solid ${color || "#999"}`, borderTopColor: "transparent" } });
@@ -16393,8 +16425,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     announceForAccessibility: () => {
     }
   };
-  var Keyboard = { dismiss: () => {
-  }, addListener: () => ({ remove() {
+  var Keyboard = { dismiss: () => document.activeElement && document.activeElement.blur && document.activeElement.blur(), addListener: () => ({ remove() {
   } }) };
   var BackHandler = { addEventListener: () => ({ remove() {
   } }) };
