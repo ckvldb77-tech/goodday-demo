@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="42b411c1161281e2e743aa7f91544998c732df3c"><title>굿데이 체험판</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="be8931bee957d77a7bd9f421387776be274239e0"><title>굿데이 체험판</title>
 <style>@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(assets/e205ef0a314d9da4.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url(assets/eba1a37734a9c4fe.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(assets/916a62152b7fd08f.otf) format('opentype');}
@@ -19618,6 +19618,12 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       condNow: "\uC9C0\uAE08 \uC5F4\uB9B0 \uAE30\uD68C",
       /** 위 사진 카드(EXP-16, 창업자 의견 2026-12-09): 늘 지금 열린 기회(D28 기본). 조건은 그 아래 가게 목록에만 */
       oppsTitle: "\uC9C0\uAE08 \uC5F4\uB9B0 \uAE30\uD68C",
+      /** 업종 화면 검색창(창업자 2026-12-20): 쓰기 전 회색 안내, 쓰면 사라진다 */
+      findPlaceholder: (groupId) => {
+        const word = { dessert: "\uBE75\uC744", flower: "\uAF43\uC744", beauty: "\uC2DC\uC220\uC744", fitness: "\uC6B4\uB3D9\uC744", class: "\uC218\uC5C5\uC744", stay: "\uC219\uC18C\uB97C", space: "\uACF5\uAC04\uC744", clinic: "\uC9C4\uB8CC\uB97C" };
+        return `\uC9C0\uAE08 \uCC3E\uACE0 \uC2F6\uC740 ${word[groupId] ?? "\uAC78"} \uAC80\uC0C9\uD574 \uBCF4\uC138\uC694!`;
+      },
+      findLabel: (name) => `${name}\uC5D0\uC11C \uCC3E\uAE30`,
       oppsEmptyLive: "\uC9C0\uAE08 \uC5F4\uB9B0 \uAE30\uD68C\uAC00 \uC5C6\uC5B4\uC694",
       oppsEmptyHint: "\uC544\uB798 \uC870\uAC74\uC744 \uBC14\uAFB8\uBA74 \uB2E4\uB978 \uB54C\uC758 \uAE30\uD68C\uB97C \uBCFC \uC218 \uC788\uC5B4\uC694.",
       oppsAll: "\uC804\uCCB4",
@@ -48593,6 +48599,12 @@ ${breakText(r.spec.breaks)}` : "");
       [go]
     );
     const openStore = (0, import_react87.useCallback)((p) => go(() => router.push({ pathname: "/store/[id]", params: { id: p.storeId, tab: "about" } })), [go]);
+    const [findText, setFindText] = (0, import_react87.useState)("");
+    const submitFind = (0, import_react87.useCallback)(() => {
+      const q4 = findText.trim();
+      if (!q4) return;
+      go(() => router.push({ pathname: "/search", params: { q: q4 } }));
+    }, [findText, go]);
     const listTimes = shown.filters.times.join(",");
     const listKinds = shown.filters.kinds.join(",");
     const openStoreOpportunities = (0, import_react87.useCallback)(
@@ -48685,6 +48697,23 @@ ${breakText(r.spec.breaks)}` : "");
                 c.id ?? "all"
               );
             }) }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(View, { style: styles31.findBox, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(AppIcon, { name: "search", color: palette.textSecondary, size: size.icon }),
+              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+                TextInput,
+                {
+                  value: findText,
+                  onChangeText: setFindText,
+                  placeholder: ko.category.findPlaceholder(groupId),
+                  placeholderTextColor: palette.textSecondary,
+                  returnKeyType: "search",
+                  onSubmitEditing: submitFind,
+                  style: styles31.findInput,
+                  accessibilityLabel: ko.category.findLabel(name),
+                  testID: "category-find-input"
+                }
+              )
+            ] }),
             /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(View, { style: styles31.sectionRow, children: [
               /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Text, { style: styles31.sectionTitle, accessibilityRole: "header", testID: "category-opps-title", children: ko.category.oppsTitle }),
               oppState === "ok" ? /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Pressable, { onPress: openAll, style: styles31.link, accessibilityRole: "button", accessibilityLabel: ko.category.oppsAllLabel(name), hitSlop: 4, testID: "category-opps-all", children: [
@@ -48881,6 +48910,8 @@ ${breakText(r.spec.breaks)}` : "");
       toolbar: { paddingHorizontal: space.lg, marginTop: space.xl },
       condText: { ...type.callout, color: p.textSecondary, paddingHorizontal: space.lg, marginTop: space.xs },
       sectionRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.md, paddingHorizontal: space.lg, marginTop: space.xl, minHeight: minTouch },
+      findBox: { flexDirection: "row", alignItems: "center", gap: space.sm, marginHorizontal: space.lg, marginTop: space.lg, minHeight: minTouch + 4, borderRadius: radius.lg, borderWidth: 1.5, borderColor: p.primaryTile, backgroundColor: p.surface, paddingHorizontal: space.md + 2 },
+      findInput: { ...type.callout, flex: 1, color: p.text, minHeight: minTouch, paddingVertical: 0 },
       sectionTitle: { ...type.section, color: p.text, flexShrink: 1 },
       link: { minHeight: minTouch, flexDirection: "row", alignItems: "center", gap: 2, paddingLeft: space.sm },
       linkText: { ...type.callout, color: p.textSecondary },
