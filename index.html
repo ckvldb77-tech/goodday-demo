@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="0c16091fcc21243684df51e13eeb25946117058c"><title>굿데이 체험판</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="f0adf0981f648157d288adbb466ffbdcae6d734f"><title>굿데이 체험판</title>
 <style>@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(assets/e205ef0a314d9da4.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url(assets/eba1a37734a9c4fe.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(assets/916a62152b7fd08f.otf) format('opentype');}
@@ -2946,8 +2946,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
           var lane = concurrentQueues[i];
           concurrentQueues[i++] = null;
           if (null !== queue && null !== update) {
-            var pending3 = queue.pending;
-            null === pending3 ? update.next = update : (update.next = pending3.next, pending3.next = update);
+            var pending4 = queue.pending;
+            null === pending4 ? update.next = update : (update.next = pending4.next, pending4.next = update);
             queue.pending = update;
           }
           0 !== lane && markUpdateLaneFromFiberToRoot(fiber, update, lane);
@@ -3509,10 +3509,10 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
           refCount: 0
         };
       }
-      function releaseCache(cache3) {
-        cache3.refCount--;
-        0 === cache3.refCount && scheduleCallback$2(NormalPriority, function() {
-          cache3.controller.abort();
+      function releaseCache(cache4) {
+        cache4.refCount--;
+        0 === cache4.refCount && scheduleCallback$2(NormalPriority, function() {
+          cache4.controller.abort();
         });
       }
       function queueTransitionTypes(root2, transitionTypes) {
@@ -4188,8 +4188,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
         if (null === updateQueue) return null;
         updateQueue = updateQueue.shared;
         if (0 !== (executionContext & 2)) {
-          var pending3 = updateQueue.pending;
-          null === pending3 ? update.next = update : (update.next = pending3.next, pending3.next = update);
+          var pending4 = updateQueue.pending;
+          null === pending4 ? update.next = update : (update.next = pending4.next, pending4.next = update);
           updateQueue.pending = update;
           update = getRootForUpdatedFiber(fiber);
           markUpdateLaneFromFiberToRoot(fiber, null, lane);
@@ -5321,8 +5321,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       }
       function enqueueRenderPhaseUpdate(queue, update) {
         didScheduleRenderPhaseUpdateDuringThisPass = didScheduleRenderPhaseUpdate = true;
-        var pending3 = queue.pending;
-        null === pending3 ? update.next = update : (update.next = pending3.next, pending3.next = update);
+        var pending4 = queue.pending;
+        null === pending4 ? update.next = update : (update.next = pending4.next, pending4.next = update);
         queue.pending = update;
       }
       function entangleTransitionUpdate(root2, queue, lane) {
@@ -9685,21 +9685,21 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
             case 23:
             case 22:
               if (null !== fiber.memoizedState && null !== fiber.memoizedState.cachePool) {
-                var cache3 = fiber.memoizedState.cachePool.pool;
-                null != cache3 && cache3.refCount++;
+                var cache4 = fiber.memoizedState.cachePool.pool;
+                null != cache4 && cache4.refCount++;
               }
               break;
             case 24:
               releaseCache(fiber.memoizedState.cache);
           }
-          cache3 = fiber.child;
-          if (null !== cache3) cache3.return = fiber, nextEffect = cache3;
+          cache4 = fiber.child;
+          if (null !== cache4) cache4.return = fiber, nextEffect = cache4;
           else
             a: for (fiber = deletedSubtreeRoot; null !== nextEffect; ) {
-              cache3 = nextEffect;
-              var sibling = cache3.sibling, returnFiber = cache3.return;
-              detachFiberAfterEffects(cache3);
-              if (cache3 === fiber) {
+              cache4 = nextEffect;
+              var sibling = cache4.sibling, returnFiber = cache4.return;
+              detachFiberAfterEffects(cache4);
+              if (cache4 === fiber) {
                 nextEffect = null;
                 break a;
               }
@@ -9714,8 +9714,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       }
       var DefaultAsyncDispatcher = {
         getCacheForType: function(resourceType) {
-          var cache3 = readContext(CacheContext), cacheForType = cache3.data.get(resourceType);
-          void 0 === cacheForType && (cacheForType = resourceType(), cache3.data.set(resourceType, cacheForType));
+          var cache4 = readContext(CacheContext), cacheForType = cache4.data.get(resourceType);
+          void 0 === cacheForType && (cacheForType = resourceType(), cache4.data.set(resourceType, cacheForType));
           return cacheForType;
         },
         cacheSignal: function() {
@@ -12801,8 +12801,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
             void 0
           );
           for (var i = observers = 0; i < pendingIntersectionUnobserves.length; i++) {
-            var pending3 = pendingIntersectionUnobserves[i];
-            pending3.fragmentInstance === this && pending3.observer === observer ? observer.unobserve(pending3.instance) : pendingIntersectionUnobserves[observers++] = pending3;
+            var pending4 = pendingIntersectionUnobserves[i];
+            pending4.fragmentInstance === this && pending4.observer === observer ? observer.unobserve(pending4.instance) : pendingIntersectionUnobserves[observers++] = pending4;
           }
           pendingIntersectionUnobserves.length = observers;
         }
@@ -12823,10 +12823,10 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
         });
         intersectionUnobserveScheduled || (intersectionUnobserveScheduled = true, requestPostPaintCallback(function() {
           intersectionUnobserveScheduled = false;
-          var pending3 = pendingIntersectionUnobserves;
+          var pending4 = pendingIntersectionUnobserves;
           pendingIntersectionUnobserves = [];
-          for (var i = 0; i < pending3.length; i++) {
-            var item = pending3[i];
+          for (var i = 0; i < pending4.length; i++) {
+            var item = pending4[i];
             item.observer.unobserve(item.instance);
           }
         }));
@@ -13040,9 +13040,9 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
           }
         3 !== childInstance.nodeType && (eventListeners = fragmentInstance._observers, null !== eventListeners && eventListeners.forEach(function(observer) {
           for (var writeIdx = 0, i = 0; i < pendingIntersectionUnobserves.length; i++) {
-            var pending3 = pendingIntersectionUnobserves[i];
-            if (pending3.fragmentInstance !== fragmentInstance || pending3.observer !== observer || pending3.instance !== childInstance)
-              pendingIntersectionUnobserves[writeIdx++] = pending3;
+            var pending4 = pendingIntersectionUnobserves[i];
+            if (pending4.fragmentInstance !== fragmentInstance || pending4.observer !== observer || pending4.instance !== childInstance)
+              pendingIntersectionUnobserves[writeIdx++] = pending4;
           }
           pendingIntersectionUnobserves.length = writeIdx;
           observer.observe(childInstance);
@@ -13641,24 +13641,24 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       var tagCaches = null;
       function getHydratableHoistableCache(type2, keyAttribute, ownerDocument) {
         if (null === tagCaches) {
-          var cache3 = /* @__PURE__ */ new Map();
+          var cache4 = /* @__PURE__ */ new Map();
           var caches = tagCaches = /* @__PURE__ */ new Map();
-          caches.set(ownerDocument, cache3);
+          caches.set(ownerDocument, cache4);
         } else
-          caches = tagCaches, cache3 = caches.get(ownerDocument), cache3 || (cache3 = /* @__PURE__ */ new Map(), caches.set(ownerDocument, cache3));
-        if (cache3.has(type2)) return cache3;
-        cache3.set(type2, null);
+          caches = tagCaches, cache4 = caches.get(ownerDocument), cache4 || (cache4 = /* @__PURE__ */ new Map(), caches.set(ownerDocument, cache4));
+        if (cache4.has(type2)) return cache4;
+        cache4.set(type2, null);
         ownerDocument = ownerDocument.getElementsByTagName(type2);
         for (caches = 0; caches < ownerDocument.length; caches++) {
           var node = ownerDocument[caches];
           if (!(node[internalHoistableMarker] || node[internalInstanceKey] || "link" === type2 && "stylesheet" === node.getAttribute("rel")) && "http://www.w3.org/2000/svg" !== node.namespaceURI) {
             var nodeKey = node.getAttribute(keyAttribute) || "";
             nodeKey = type2 + nodeKey;
-            var existing = cache3.get(nodeKey);
-            existing ? existing.push(node) : cache3.set(nodeKey, [node]);
+            var existing = cache4.get(nodeKey);
+            existing ? existing.push(node) : cache4.set(nodeKey, [node]);
           }
         }
-        return cache3;
+        return cache4;
       }
       function mountHoistable(hoistableRoot, type2, instance) {
         hoistableRoot = hoistableRoot.ownerDocument || hoistableRoot;
@@ -15473,6 +15473,1924 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     }
   });
 
+  // assets/demo/demo-town-cake-strawberry-slice-1.jpg
+  var require_demo_town_cake_strawberry_slice_1 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-slice-1.jpg"(exports, module) {
+      module.exports = "assets/540a0636001b977e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-slice-1-thumb.jpg
+  var require_demo_town_cake_strawberry_slice_1_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-slice-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/a1b886d3efe2eff2.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-slice-2.jpg
+  var require_demo_town_cake_strawberry_slice_2 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-slice-2.jpg"(exports, module) {
+      module.exports = "assets/96215199ac8b39fc.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-slice-2-thumb.jpg
+  var require_demo_town_cake_strawberry_slice_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-slice-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/4807cb456527fc9c.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-slice-3.jpg
+  var require_demo_town_cake_strawberry_slice_3 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-slice-3.jpg"(exports, module) {
+      module.exports = "assets/20506ba3b6549284.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-slice-3-thumb.jpg
+  var require_demo_town_cake_strawberry_slice_3_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-slice-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/0a59477214919ca5.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-whole-2.jpg
+  var require_demo_town_cake_strawberry_whole_2 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-whole-2.jpg"(exports, module) {
+      module.exports = "assets/cd1ac91060bea809.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-whole-2-thumb.jpg
+  var require_demo_town_cake_strawberry_whole_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-whole-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/5c90d4af452b8680.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-whole-3.jpg
+  var require_demo_town_cake_strawberry_whole_3 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-whole-3.jpg"(exports, module) {
+      module.exports = "assets/9a86f143aeb24ecb.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-whole-3-thumb.jpg
+  var require_demo_town_cake_strawberry_whole_3_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-whole-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/45cd869c5cdae29b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-mini-1.jpg
+  var require_demo_town_cake_strawberry_mini_1 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-mini-1.jpg"(exports, module) {
+      module.exports = "assets/fc2d61e95e19fba2.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-mini-1-thumb.jpg
+  var require_demo_town_cake_strawberry_mini_1_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-mini-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/80b8aecb7f91ad53.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-roll-1.jpg
+  var require_demo_town_cake_strawberry_roll_1 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-roll-1.jpg"(exports, module) {
+      module.exports = "assets/fba1a21c759b1f05.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-roll-1-thumb.jpg
+  var require_demo_town_cake_strawberry_roll_1_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-roll-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/e48de36e29de68ba.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-tart-1.jpg
+  var require_demo_town_cake_strawberry_tart_1 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-tart-1.jpg"(exports, module) {
+      module.exports = "assets/e593ac566af8b466.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-tart-1-thumb.jpg
+  var require_demo_town_cake_strawberry_tart_1_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-tart-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/a2d6c5eb057a0680.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-lettering-1.jpg
+  var require_demo_town_cake_lettering_1 = __commonJS({
+    "assets/demo/demo-town-cake-lettering-1.jpg"(exports, module) {
+      module.exports = "assets/fbce00b18c0a3288.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-lettering-1-thumb.jpg
+  var require_demo_town_cake_lettering_1_thumb = __commonJS({
+    "assets/demo/demo-town-cake-lettering-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/1f7ce51cfac1953b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-cream-whole-2.jpg
+  var require_demo_town_cake_cream_whole_2 = __commonJS({
+    "assets/demo/demo-town-cake-cream-whole-2.jpg"(exports, module) {
+      module.exports = "assets/65ef18b7bd1309be.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-cream-whole-2-thumb.jpg
+  var require_demo_town_cake_cream_whole_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-cream-whole-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/96c291445b9d5a5a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-basque-2.jpg
+  var require_demo_town_cake_basque_2 = __commonJS({
+    "assets/demo/demo-town-cake-basque-2.jpg"(exports, module) {
+      module.exports = "assets/9162d0adcf1a74cc.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-basque-2-thumb.jpg
+  var require_demo_town_cake_basque_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-basque-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/5f4c3c468ded69a2.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-chocolate-2.jpg
+  var require_demo_town_cake_chocolate_2 = __commonJS({
+    "assets/demo/demo-town-cake-chocolate-2.jpg"(exports, module) {
+      module.exports = "assets/9036f599c8ce39b3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-chocolate-2-thumb.jpg
+  var require_demo_town_cake_chocolate_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-chocolate-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/b23befe25d93c644.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-tiramisu-1.jpg
+  var require_demo_town_cake_tiramisu_1 = __commonJS({
+    "assets/demo/demo-town-cake-tiramisu-1.jpg"(exports, module) {
+      module.exports = "assets/86d2cf8f369d09ee.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-tiramisu-1-thumb.jpg
+  var require_demo_town_cake_tiramisu_1_thumb = __commonJS({
+    "assets/demo/demo-town-cake-tiramisu-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/fb3199854bb9b813.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-lemon-1.jpg
+  var require_demo_town_cake_lemon_1 = __commonJS({
+    "assets/demo/demo-town-cake-lemon-1.jpg"(exports, module) {
+      module.exports = "assets/daf87ea08be2e5ec.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-lemon-1-thumb.jpg
+  var require_demo_town_cake_lemon_1_thumb = __commonJS({
+    "assets/demo/demo-town-cake-lemon-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/490e600a4e36dc51.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-carrot-1.jpg
+  var require_demo_town_cake_carrot_1 = __commonJS({
+    "assets/demo/demo-town-cake-carrot-1.jpg"(exports, module) {
+      module.exports = "assets/593e6c369b5f0481.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-carrot-1-thumb.jpg
+  var require_demo_town_cake_carrot_1_thumb = __commonJS({
+    "assets/demo/demo-town-cake-carrot-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/300ae3a0cb222467.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-dessert-croffle-1.jpg
+  var require_demo_town_dessert_croffle_1 = __commonJS({
+    "assets/demo/demo-town-dessert-croffle-1.jpg"(exports, module) {
+      module.exports = "assets/cf1dd3eb80cdb73d.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-dessert-croffle-1-thumb.jpg
+  var require_demo_town_dessert_croffle_1_thumb = __commonJS({
+    "assets/demo/demo-town-dessert-croffle-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/62b450e1e394eb84.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bake-madeleine-2.jpg
+  var require_demo_town_bake_madeleine_2 = __commonJS({
+    "assets/demo/demo-town-bake-madeleine-2.jpg"(exports, module) {
+      module.exports = "assets/78fcf4b2522f5ac1.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bake-madeleine-2-thumb.jpg
+  var require_demo_town_bake_madeleine_2_thumb = __commonJS({
+    "assets/demo/demo-town-bake-madeleine-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/954d40ee4815a9c4.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bake-financier-1.jpg
+  var require_demo_town_bake_financier_1 = __commonJS({
+    "assets/demo/demo-town-bake-financier-1.jpg"(exports, module) {
+      module.exports = "assets/7f4c998dfb2c54dc.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bake-financier-1-thumb.jpg
+  var require_demo_town_bake_financier_1_thumb = __commonJS({
+    "assets/demo/demo-town-bake-financier-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/7c7dcb6b37b2d7f6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bake-cookie-box-2.jpg
+  var require_demo_town_bake_cookie_box_2 = __commonJS({
+    "assets/demo/demo-town-bake-cookie-box-2.jpg"(exports, module) {
+      module.exports = "assets/d2738fc26f568999.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bake-cookie-box-2-thumb.jpg
+  var require_demo_town_bake_cookie_box_2_thumb = __commonJS({
+    "assets/demo/demo-town-bake-cookie-box-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/da520f2171354cce.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-drink-latte-1.jpg
+  var require_demo_town_drink_latte_1 = __commonJS({
+    "assets/demo/demo-town-drink-latte-1.jpg"(exports, module) {
+      module.exports = "assets/d83a5b27a788b2f5.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-drink-latte-1-thumb.jpg
+  var require_demo_town_drink_latte_1_thumb = __commonJS({
+    "assets/demo/demo-town-drink-latte-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/5cb813a1232e2b98.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-drink-handdrip-2.jpg
+  var require_demo_town_drink_handdrip_2 = __commonJS({
+    "assets/demo/demo-town-drink-handdrip-2.jpg"(exports, module) {
+      module.exports = "assets/ceb1e9780767dd7b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-drink-handdrip-2-thumb.jpg
+  var require_demo_town_drink_handdrip_2_thumb = __commonJS({
+    "assets/demo/demo-town-drink-handdrip-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/e3535831aade064e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-salt-3.jpg
+  var require_demo_town_bread_salt_3 = __commonJS({
+    "assets/demo/demo-town-bread-salt-3.jpg"(exports, module) {
+      module.exports = "assets/e101b36096a4c93e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-salt-3-thumb.jpg
+  var require_demo_town_bread_salt_3_thumb = __commonJS({
+    "assets/demo/demo-town-bread-salt-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/10508ce6d22e61f0.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-salt-4.jpg
+  var require_demo_town_bread_salt_4 = __commonJS({
+    "assets/demo/demo-town-bread-salt-4.jpg"(exports, module) {
+      module.exports = "assets/43736369b0cb3e29.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-salt-4-thumb.jpg
+  var require_demo_town_bread_salt_4_thumb = __commonJS({
+    "assets/demo/demo-town-bread-salt-4-thumb.jpg"(exports, module) {
+      module.exports = "assets/11f3f70aef3ea6c1.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-salt-trio-2.jpg
+  var require_demo_town_bread_salt_trio_2 = __commonJS({
+    "assets/demo/demo-town-bread-salt-trio-2.jpg"(exports, module) {
+      module.exports = "assets/7d67e76b050d5f9d.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-salt-trio-2-thumb.jpg
+  var require_demo_town_bread_salt_trio_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-salt-trio-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/94b422a648412395.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-baguette-4.jpg
+  var require_demo_town_bread_baguette_4 = __commonJS({
+    "assets/demo/demo-town-bread-baguette-4.jpg"(exports, module) {
+      module.exports = "assets/1f7c63d9a8bd9af2.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-baguette-4-thumb.jpg
+  var require_demo_town_bread_baguette_4_thumb = __commonJS({
+    "assets/demo/demo-town-bread-baguette-4-thumb.jpg"(exports, module) {
+      module.exports = "assets/219799d085be4326.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-country-2.jpg
+  var require_demo_town_bread_country_2 = __commonJS({
+    "assets/demo/demo-town-bread-country-2.jpg"(exports, module) {
+      module.exports = "assets/c4e92657595e2a31.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-country-2-thumb.jpg
+  var require_demo_town_bread_country_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-country-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/ad00cfdc8bde042a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-milk-3.jpg
+  var require_demo_town_bread_milk_3 = __commonJS({
+    "assets/demo/demo-town-bread-milk-3.jpg"(exports, module) {
+      module.exports = "assets/63ff557c7d67f3c3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-milk-3-thumb.jpg
+  var require_demo_town_bread_milk_3_thumb = __commonJS({
+    "assets/demo/demo-town-bread-milk-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/7425604b41a50746.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-croissant-2.jpg
+  var require_demo_town_bread_croissant_2 = __commonJS({
+    "assets/demo/demo-town-bread-croissant-2.jpg"(exports, module) {
+      module.exports = "assets/b5a83b21253c0dad.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-croissant-2-thumb.jpg
+  var require_demo_town_bread_croissant_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-croissant-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/442f1015c044848c.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-redbean-2.jpg
+  var require_demo_town_bread_redbean_2 = __commonJS({
+    "assets/demo/demo-town-bread-redbean-2.jpg"(exports, module) {
+      module.exports = "assets/2fea04b3d02e3828.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-redbean-2-thumb.jpg
+  var require_demo_town_bread_redbean_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-redbean-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/01ac2b38d7c70588.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-bagel-1.jpg
+  var require_demo_town_bread_bagel_1 = __commonJS({
+    "assets/demo/demo-town-bread-bagel-1.jpg"(exports, module) {
+      module.exports = "assets/abc9765aeae2f4e4.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-bagel-1-thumb.jpg
+  var require_demo_town_bread_bagel_1_thumb = __commonJS({
+    "assets/demo/demo-town-bread-bagel-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/9f3a5d867bb1966e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-bagel-2.jpg
+  var require_demo_town_bread_bagel_2 = __commonJS({
+    "assets/demo/demo-town-bread-bagel-2.jpg"(exports, module) {
+      module.exports = "assets/d229343c9d608e70.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-bagel-2-thumb.jpg
+  var require_demo_town_bread_bagel_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-bagel-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/1b2470546d83024a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-anbutter-1.jpg
+  var require_demo_town_bread_anbutter_1 = __commonJS({
+    "assets/demo/demo-town-bread-anbutter-1.jpg"(exports, module) {
+      module.exports = "assets/9cacf4ce85666d56.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-anbutter-1-thumb.jpg
+  var require_demo_town_bread_anbutter_1_thumb = __commonJS({
+    "assets/demo/demo-town-bread-anbutter-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/651e25b137b8e93c.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-soboro-1.jpg
+  var require_demo_town_bread_soboro_1 = __commonJS({
+    "assets/demo/demo-town-bread-soboro-1.jpg"(exports, module) {
+      module.exports = "assets/64af6cdb5c331d36.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-soboro-1-thumb.jpg
+  var require_demo_town_bread_soboro_1_thumb = __commonJS({
+    "assets/demo/demo-town-bread-soboro-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/f9cc01aa452ef0d6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-cream-1.jpg
+  var require_demo_town_bread_cream_1 = __commonJS({
+    "assets/demo/demo-town-bread-cream-1.jpg"(exports, module) {
+      module.exports = "assets/81505f8a2e2bea9a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-cream-1-thumb.jpg
+  var require_demo_town_bread_cream_1_thumb = __commonJS({
+    "assets/demo/demo-town-bread-cream-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/792735ffac3cffbc.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-garlic-1.jpg
+  var require_demo_town_bread_garlic_1 = __commonJS({
+    "assets/demo/demo-town-bread-garlic-1.jpg"(exports, module) {
+      module.exports = "assets/29dffbcf551a34d3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-garlic-1-thumb.jpg
+  var require_demo_town_bread_garlic_1_thumb = __commonJS({
+    "assets/demo/demo-town-bread-garlic-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/97160aa23efe86fd.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-eggtart-1.jpg
+  var require_demo_town_bread_eggtart_1 = __commonJS({
+    "assets/demo/demo-town-bread-eggtart-1.jpg"(exports, module) {
+      module.exports = "assets/414e63727089e9a0.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-eggtart-1-thumb.jpg
+  var require_demo_town_bread_eggtart_1_thumb = __commonJS({
+    "assets/demo/demo-town-bread-eggtart-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/9a794b335783d7c3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-ciabatta-1.jpg
+  var require_demo_town_bread_ciabatta_1 = __commonJS({
+    "assets/demo/demo-town-bread-ciabatta-1.jpg"(exports, module) {
+      module.exports = "assets/886ba2d3ebca74ce.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-ciabatta-1-thumb.jpg
+  var require_demo_town_bread_ciabatta_1_thumb = __commonJS({
+    "assets/demo/demo-town-bread-ciabatta-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/66ac5b7277418a4b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-focaccia-1.jpg
+  var require_demo_town_bread_focaccia_1 = __commonJS({
+    "assets/demo/demo-town-bread-focaccia-1.jpg"(exports, module) {
+      module.exports = "assets/a855663df3fa02db.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-focaccia-1-thumb.jpg
+  var require_demo_town_bread_focaccia_1_thumb = __commonJS({
+    "assets/demo/demo-town-bread-focaccia-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/069a8203c4c1d3e2.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-morning-roll-1.jpg
+  var require_demo_town_bread_morning_roll_1 = __commonJS({
+    "assets/demo/demo-town-bread-morning-roll-1.jpg"(exports, module) {
+      module.exports = "assets/d8ef73228f629242.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-morning-roll-1-thumb.jpg
+  var require_demo_town_bread_morning_roll_1_thumb = __commonJS({
+    "assets/demo/demo-town-bread-morning-roll-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/57e3c643a342e46d.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-tulip-2.jpg
+  var require_demo_town_flower_tulip_2 = __commonJS({
+    "assets/demo/demo-town-flower-tulip-2.jpg"(exports, module) {
+      module.exports = "assets/173e694078e53d12.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-tulip-2-thumb.jpg
+  var require_demo_town_flower_tulip_2_thumb = __commonJS({
+    "assets/demo/demo-town-flower-tulip-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/899859f47280bfea.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-rose-1.jpg
+  var require_demo_town_flower_rose_1 = __commonJS({
+    "assets/demo/demo-town-flower-rose-1.jpg"(exports, module) {
+      module.exports = "assets/38bab704d03fc199.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-rose-1-thumb.jpg
+  var require_demo_town_flower_rose_1_thumb = __commonJS({
+    "assets/demo/demo-town-flower-rose-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/4d5b61c704c1a8f3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-rose-2.jpg
+  var require_demo_town_flower_rose_2 = __commonJS({
+    "assets/demo/demo-town-flower-rose-2.jpg"(exports, module) {
+      module.exports = "assets/b202862f12e7304c.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-rose-2-thumb.jpg
+  var require_demo_town_flower_rose_2_thumb = __commonJS({
+    "assets/demo/demo-town-flower-rose-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/56c9af44dec469b5.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-bouquet-small-1.jpg
+  var require_demo_town_flower_bouquet_small_1 = __commonJS({
+    "assets/demo/demo-town-flower-bouquet-small-1.jpg"(exports, module) {
+      module.exports = "assets/fcf47bf2e3f5b175.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-bouquet-small-1-thumb.jpg
+  var require_demo_town_flower_bouquet_small_1_thumb = __commonJS({
+    "assets/demo/demo-town-flower-bouquet-small-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/793927f1fb1a7f85.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-bouquet-small-2.jpg
+  var require_demo_town_flower_bouquet_small_2 = __commonJS({
+    "assets/demo/demo-town-flower-bouquet-small-2.jpg"(exports, module) {
+      module.exports = "assets/5bdc8e84f5593b54.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-bouquet-small-2-thumb.jpg
+  var require_demo_town_flower_bouquet_small_2_thumb = __commonJS({
+    "assets/demo/demo-town-flower-bouquet-small-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/f24f7268adeff8ec.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-babysbreath-1.jpg
+  var require_demo_town_flower_babysbreath_1 = __commonJS({
+    "assets/demo/demo-town-flower-babysbreath-1.jpg"(exports, module) {
+      module.exports = "assets/7ae1f8a7ba278a8e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-babysbreath-1-thumb.jpg
+  var require_demo_town_flower_babysbreath_1_thumb = __commonJS({
+    "assets/demo/demo-town-flower-babysbreath-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/7007d867aeb77941.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-hydrangea-1.jpg
+  var require_demo_town_flower_hydrangea_1 = __commonJS({
+    "assets/demo/demo-town-flower-hydrangea-1.jpg"(exports, module) {
+      module.exports = "assets/7d91aacf156f5977.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-hydrangea-1-thumb.jpg
+  var require_demo_town_flower_hydrangea_1_thumb = __commonJS({
+    "assets/demo/demo-town-flower-hydrangea-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/e2b862deb448ce3b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-plant-small-pot-1.jpg
+  var require_demo_town_plant_small_pot_1 = __commonJS({
+    "assets/demo/demo-town-plant-small-pot-1.jpg"(exports, module) {
+      module.exports = "assets/2657552c44baff4e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-plant-small-pot-1-thumb.jpg
+  var require_demo_town_plant_small_pot_1_thumb = __commonJS({
+    "assets/demo/demo-town-plant-small-pot-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/d936175b9cc529a6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-basket-1.jpg
+  var require_demo_town_flower_basket_1 = __commonJS({
+    "assets/demo/demo-town-flower-basket-1.jpg"(exports, module) {
+      module.exports = "assets/9372e6db467103f6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-basket-1-thumb.jpg
+  var require_demo_town_flower_basket_1_thumb = __commonJS({
+    "assets/demo/demo-town-flower-basket-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/779871615f3969e9.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-cut-3.jpg
+  var require_demo_town_hair_cut_3 = __commonJS({
+    "assets/demo/demo-town-hair-cut-3.jpg"(exports, module) {
+      module.exports = "assets/19b7baa4597ec4a0.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-cut-3-thumb.jpg
+  var require_demo_town_hair_cut_3_thumb = __commonJS({
+    "assets/demo/demo-town-hair-cut-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/93c705a166f23131.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-color-2.jpg
+  var require_demo_town_hair_color_2 = __commonJS({
+    "assets/demo/demo-town-hair-color-2.jpg"(exports, module) {
+      module.exports = "assets/685f60d3d649885c.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-color-2-thumb.jpg
+  var require_demo_town_hair_color_2_thumb = __commonJS({
+    "assets/demo/demo-town-hair-color-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/b688067cd16184d5.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-perm-1.jpg
+  var require_demo_town_hair_perm_1 = __commonJS({
+    "assets/demo/demo-town-hair-perm-1.jpg"(exports, module) {
+      module.exports = "assets/bbbbd62c6a6ebc0b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-perm-1-thumb.jpg
+  var require_demo_town_hair_perm_1_thumb = __commonJS({
+    "assets/demo/demo-town-hair-perm-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/a47eb03ac2eeb0ea.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-scalp-1.jpg
+  var require_demo_town_hair_scalp_1 = __commonJS({
+    "assets/demo/demo-town-hair-scalp-1.jpg"(exports, module) {
+      module.exports = "assets/26b90bf0b180017f.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-scalp-1-thumb.jpg
+  var require_demo_town_hair_scalp_1_thumb = __commonJS({
+    "assets/demo/demo-town-hair-scalp-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/f6404c6fd713aba7.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-styling-1.jpg
+  var require_demo_town_hair_styling_1 = __commonJS({
+    "assets/demo/demo-town-hair-styling-1.jpg"(exports, module) {
+      module.exports = "assets/e2ae27893fcf82fd.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-styling-1-thumb.jpg
+  var require_demo_town_hair_styling_1_thumb = __commonJS({
+    "assets/demo/demo-town-hair-styling-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/66efdb2747eb037b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-class-3.jpg
+  var require_demo_town_yoga_class_3 = __commonJS({
+    "assets/demo/demo-town-yoga-class-3.jpg"(exports, module) {
+      module.exports = "assets/fc7ea69f5040ec18.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-class-3-thumb.jpg
+  var require_demo_town_yoga_class_3_thumb = __commonJS({
+    "assets/demo/demo-town-yoga-class-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/b7c326c2518a3935.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-morning-1.jpg
+  var require_demo_town_yoga_morning_1 = __commonJS({
+    "assets/demo/demo-town-yoga-morning-1.jpg"(exports, module) {
+      module.exports = "assets/961c4ca114fd31d5.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-morning-1-thumb.jpg
+  var require_demo_town_yoga_morning_1_thumb = __commonJS({
+    "assets/demo/demo-town-yoga-morning-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/05df9d811f8feca2.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-meditation-1.jpg
+  var require_demo_town_yoga_meditation_1 = __commonJS({
+    "assets/demo/demo-town-yoga-meditation-1.jpg"(exports, module) {
+      module.exports = "assets/e24065236229a72f.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-meditation-1-thumb.jpg
+  var require_demo_town_yoga_meditation_1_thumb = __commonJS({
+    "assets/demo/demo-town-yoga-meditation-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/c18331e9f7ddffdd.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-pilates-reformer-2.jpg
+  var require_demo_town_pilates_reformer_2 = __commonJS({
+    "assets/demo/demo-town-pilates-reformer-2.jpg"(exports, module) {
+      module.exports = "assets/008ffeb8adebd073.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-pilates-reformer-2-thumb.jpg
+  var require_demo_town_pilates_reformer_2_thumb = __commonJS({
+    "assets/demo/demo-town-pilates-reformer-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/429b15f243c3d77a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-pilates-mat-2.jpg
+  var require_demo_town_pilates_mat_2 = __commonJS({
+    "assets/demo/demo-town-pilates-mat-2.jpg"(exports, module) {
+      module.exports = "assets/05f08fe64b0bc4fe.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-pilates-mat-2-thumb.jpg
+  var require_demo_town_pilates_mat_2_thumb = __commonJS({
+    "assets/demo/demo-town-pilates-mat-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/3660c448a1657f00.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-pottery-2.jpg
+  var require_demo_town_class_pottery_2 = __commonJS({
+    "assets/demo/demo-town-class-pottery-2.jpg"(exports, module) {
+      module.exports = "assets/34da53255953a01b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-pottery-2-thumb.jpg
+  var require_demo_town_class_pottery_2_thumb = __commonJS({
+    "assets/demo/demo-town-class-pottery-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/4808c020ff34fe08.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-wheel-2.jpg
+  var require_demo_town_class_wheel_2 = __commonJS({
+    "assets/demo/demo-town-class-wheel-2.jpg"(exports, module) {
+      module.exports = "assets/46d5df5a78d4fa96.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-wheel-2-thumb.jpg
+  var require_demo_town_class_wheel_2_thumb = __commonJS({
+    "assets/demo/demo-town-class-wheel-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/ecfad7a084937c83.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-leather-2.jpg
+  var require_demo_town_class_leather_2 = __commonJS({
+    "assets/demo/demo-town-class-leather-2.jpg"(exports, module) {
+      module.exports = "assets/aaab58e0d8b10f2e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-leather-2-thumb.jpg
+  var require_demo_town_class_leather_2_thumb = __commonJS({
+    "assets/demo/demo-town-class-leather-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/5ab97567090eb82e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-candle-2.jpg
+  var require_demo_town_class_candle_2 = __commonJS({
+    "assets/demo/demo-town-class-candle-2.jpg"(exports, module) {
+      module.exports = "assets/f279b83b0b767ee5.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-candle-2-thumb.jpg
+  var require_demo_town_class_candle_2_thumb = __commonJS({
+    "assets/demo/demo-town-class-candle-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/11df0630a1de1ea7.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-watercolor-2.jpg
+  var require_demo_town_class_watercolor_2 = __commonJS({
+    "assets/demo/demo-town-class-watercolor-2.jpg"(exports, module) {
+      module.exports = "assets/5fc3fa340747b14c.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-watercolor-2-thumb.jpg
+  var require_demo_town_class_watercolor_2_thumb = __commonJS({
+    "assets/demo/demo-town-class-watercolor-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/3a256a9d0611a157.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-flower-1.jpg
+  var require_demo_town_class_flower_1 = __commonJS({
+    "assets/demo/demo-town-class-flower-1.jpg"(exports, module) {
+      module.exports = "assets/1da6755cbb8d8b70.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-flower-1-thumb.jpg
+  var require_demo_town_class_flower_1_thumb = __commonJS({
+    "assets/demo/demo-town-class-flower-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/f5e64377d9f74b40.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-flower-2.jpg
+  var require_demo_town_class_flower_2 = __commonJS({
+    "assets/demo/demo-town-class-flower-2.jpg"(exports, module) {
+      module.exports = "assets/f8a7656f11de17e2.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-flower-2-thumb.jpg
+  var require_demo_town_class_flower_2_thumb = __commonJS({
+    "assets/demo/demo-town-class-flower-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/71ff04c46c8250b3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-baking-1.jpg
+  var require_demo_town_class_baking_1 = __commonJS({
+    "assets/demo/demo-town-class-baking-1.jpg"(exports, module) {
+      module.exports = "assets/51ba403089f3eb61.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-baking-1-thumb.jpg
+  var require_demo_town_class_baking_1_thumb = __commonJS({
+    "assets/demo/demo-town-class-baking-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/d21205ab58636423.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-ring-1.jpg
+  var require_demo_town_class_ring_1 = __commonJS({
+    "assets/demo/demo-town-class-ring-1.jpg"(exports, module) {
+      module.exports = "assets/2ee2f4c66e08c8e4.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-ring-1-thumb.jpg
+  var require_demo_town_class_ring_1_thumb = __commonJS({
+    "assets/demo/demo-town-class-ring-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/4df4eb8d404be426.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-knit-1.jpg
+  var require_demo_town_class_knit_1 = __commonJS({
+    "assets/demo/demo-town-class-knit-1.jpg"(exports, module) {
+      module.exports = "assets/ab29ab0780ace7a4.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-class-knit-1-thumb.jpg
+  var require_demo_town_class_knit_1_thumb = __commonJS({
+    "assets/demo/demo-town-class-knit-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/179f6353ed4838b9.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-stay-room-2.jpg
+  var require_demo_town_stay_room_2 = __commonJS({
+    "assets/demo/demo-town-stay-room-2.jpg"(exports, module) {
+      module.exports = "assets/83d3fe64040ec1af.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-stay-room-2-thumb.jpg
+  var require_demo_town_stay_room_2_thumb = __commonJS({
+    "assets/demo/demo-town-stay-room-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/0d8fc2ee2f1555a6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-stay-room-3.jpg
+  var require_demo_town_stay_room_3 = __commonJS({
+    "assets/demo/demo-town-stay-room-3.jpg"(exports, module) {
+      module.exports = "assets/d982dc5cce51eace.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-stay-room-3-thumb.jpg
+  var require_demo_town_stay_room_3_thumb = __commonJS({
+    "assets/demo/demo-town-stay-room-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/4cbe5accb67f05a8.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-space-practice-1.jpg
+  var require_demo_town_space_practice_1 = __commonJS({
+    "assets/demo/demo-town-space-practice-1.jpg"(exports, module) {
+      module.exports = "assets/5917acf6f44f8169.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-space-practice-1-thumb.jpg
+  var require_demo_town_space_practice_1_thumb = __commonJS({
+    "assets/demo/demo-town-space-practice-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/ea23316379bfd2ff.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-space-practice-2.jpg
+  var require_demo_town_space_practice_2 = __commonJS({
+    "assets/demo/demo-town-space-practice-2.jpg"(exports, module) {
+      module.exports = "assets/09901bd6f08b78f8.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-space-practice-2-thumb.jpg
+  var require_demo_town_space_practice_2_thumb = __commonJS({
+    "assets/demo/demo-town-space-practice-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/19316cd558c3412e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-space-photo-1.jpg
+  var require_demo_town_space_photo_1 = __commonJS({
+    "assets/demo/demo-town-space-photo-1.jpg"(exports, module) {
+      module.exports = "assets/769448070c82d2a5.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-space-photo-1-thumb.jpg
+  var require_demo_town_space_photo_1_thumb = __commonJS({
+    "assets/demo/demo-town-space-photo-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/d741fc1bb569dafb.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-drink-milktea-1.jpg
+  var require_demo_town_drink_milktea_1 = __commonJS({
+    "assets/demo/demo-town-drink-milktea-1.jpg"(exports, module) {
+      module.exports = "assets/1b784deceedb0abe.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-drink-milktea-1-thumb.jpg
+  var require_demo_town_drink_milktea_1_thumb = __commonJS({
+    "assets/demo/demo-town-drink-milktea-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/c703cb5d2cc48b41.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-bakery-6.jpg
+  var require_demo_town_cover_bakery_6 = __commonJS({
+    "assets/demo/demo-town-cover-bakery-6.jpg"(exports, module) {
+      module.exports = "assets/9e108bf59d610297.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-bakery-6-thumb.jpg
+  var require_demo_town_cover_bakery_6_thumb = __commonJS({
+    "assets/demo/demo-town-cover-bakery-6-thumb.jpg"(exports, module) {
+      module.exports = "assets/df9f39844d76308b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-bakery-7.jpg
+  var require_demo_town_cover_bakery_7 = __commonJS({
+    "assets/demo/demo-town-cover-bakery-7.jpg"(exports, module) {
+      module.exports = "assets/b49217b5eca3e8aa.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-bakery-7-thumb.jpg
+  var require_demo_town_cover_bakery_7_thumb = __commonJS({
+    "assets/demo/demo-town-cover-bakery-7-thumb.jpg"(exports, module) {
+      module.exports = "assets/79356f1dda54e1a7.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-bakery-8.jpg
+  var require_demo_town_cover_bakery_8 = __commonJS({
+    "assets/demo/demo-town-cover-bakery-8.jpg"(exports, module) {
+      module.exports = "assets/e56e74aa252e0f43.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-bakery-8-thumb.jpg
+  var require_demo_town_cover_bakery_8_thumb = __commonJS({
+    "assets/demo/demo-town-cover-bakery-8-thumb.jpg"(exports, module) {
+      module.exports = "assets/c281831ce908351e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cafe-4.jpg
+  var require_demo_town_cover_cafe_4 = __commonJS({
+    "assets/demo/demo-town-cover-cafe-4.jpg"(exports, module) {
+      module.exports = "assets/08a5573bad0dd8ff.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cafe-4-thumb.jpg
+  var require_demo_town_cover_cafe_4_thumb = __commonJS({
+    "assets/demo/demo-town-cover-cafe-4-thumb.jpg"(exports, module) {
+      module.exports = "assets/27b706724dbce1e3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cafe-5.jpg
+  var require_demo_town_cover_cafe_5 = __commonJS({
+    "assets/demo/demo-town-cover-cafe-5.jpg"(exports, module) {
+      module.exports = "assets/cc3ce4286a117b3b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cafe-5-thumb.jpg
+  var require_demo_town_cover_cafe_5_thumb = __commonJS({
+    "assets/demo/demo-town-cover-cafe-5-thumb.jpg"(exports, module) {
+      module.exports = "assets/e6aeb6a328322845.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cafe-6.jpg
+  var require_demo_town_cover_cafe_6 = __commonJS({
+    "assets/demo/demo-town-cover-cafe-6.jpg"(exports, module) {
+      module.exports = "assets/3c8b083db116ebcf.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cafe-6-thumb.jpg
+  var require_demo_town_cover_cafe_6_thumb = __commonJS({
+    "assets/demo/demo-town-cover-cafe-6-thumb.jpg"(exports, module) {
+      module.exports = "assets/5b1431703629e8b0.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cake-1.jpg
+  var require_demo_town_cover_cake_1 = __commonJS({
+    "assets/demo/demo-town-cover-cake-1.jpg"(exports, module) {
+      module.exports = "assets/485d81ae4a06cbba.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cake-1-thumb.jpg
+  var require_demo_town_cover_cake_1_thumb = __commonJS({
+    "assets/demo/demo-town-cover-cake-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/7baffe4d3999493c.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cake-2.jpg
+  var require_demo_town_cover_cake_2 = __commonJS({
+    "assets/demo/demo-town-cover-cake-2.jpg"(exports, module) {
+      module.exports = "assets/df07655d182d9d05.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cake-2-thumb.jpg
+  var require_demo_town_cover_cake_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-cake-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/85ba08d90f6608ba.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cake-3.jpg
+  var require_demo_town_cover_cake_3 = __commonJS({
+    "assets/demo/demo-town-cover-cake-3.jpg"(exports, module) {
+      module.exports = "assets/62adfe7ab9c9d19b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-cake-3-thumb.jpg
+  var require_demo_town_cover_cake_3_thumb = __commonJS({
+    "assets/demo/demo-town-cover-cake-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/53c85360e63e4376.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-flower-4.jpg
+  var require_demo_town_cover_flower_4 = __commonJS({
+    "assets/demo/demo-town-cover-flower-4.jpg"(exports, module) {
+      module.exports = "assets/a1835893bd39a5ff.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-flower-4-thumb.jpg
+  var require_demo_town_cover_flower_4_thumb = __commonJS({
+    "assets/demo/demo-town-cover-flower-4-thumb.jpg"(exports, module) {
+      module.exports = "assets/6c4548d1c3642581.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-flower-5.jpg
+  var require_demo_town_cover_flower_5 = __commonJS({
+    "assets/demo/demo-town-cover-flower-5.jpg"(exports, module) {
+      module.exports = "assets/c8881c160fbcf970.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-flower-5-thumb.jpg
+  var require_demo_town_cover_flower_5_thumb = __commonJS({
+    "assets/demo/demo-town-cover-flower-5-thumb.jpg"(exports, module) {
+      module.exports = "assets/3b899a30613ff8aa.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-hair-3.jpg
+  var require_demo_town_cover_hair_3 = __commonJS({
+    "assets/demo/demo-town-cover-hair-3.jpg"(exports, module) {
+      module.exports = "assets/4172c9ec0103d4ee.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-hair-3-thumb.jpg
+  var require_demo_town_cover_hair_3_thumb = __commonJS({
+    "assets/demo/demo-town-cover-hair-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/e6104013daca2ef5.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-hair-4.jpg
+  var require_demo_town_cover_hair_4 = __commonJS({
+    "assets/demo/demo-town-cover-hair-4.jpg"(exports, module) {
+      module.exports = "assets/343151b60568b0b0.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-hair-4-thumb.jpg
+  var require_demo_town_cover_hair_4_thumb = __commonJS({
+    "assets/demo/demo-town-cover-hair-4-thumb.jpg"(exports, module) {
+      module.exports = "assets/6e4de8853025ecef.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-yoga-3.jpg
+  var require_demo_town_cover_yoga_3 = __commonJS({
+    "assets/demo/demo-town-cover-yoga-3.jpg"(exports, module) {
+      module.exports = "assets/84c218e93af8fd7e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-yoga-3-thumb.jpg
+  var require_demo_town_cover_yoga_3_thumb = __commonJS({
+    "assets/demo/demo-town-cover-yoga-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/35ac64be637645f3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-pilates-2.jpg
+  var require_demo_town_cover_pilates_2 = __commonJS({
+    "assets/demo/demo-town-cover-pilates-2.jpg"(exports, module) {
+      module.exports = "assets/91c84cc0610e1ddb.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-pilates-2-thumb.jpg
+  var require_demo_town_cover_pilates_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-pilates-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/c3278fe8d9ba7c0b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-pilates-3.jpg
+  var require_demo_town_cover_pilates_3 = __commonJS({
+    "assets/demo/demo-town-cover-pilates-3.jpg"(exports, module) {
+      module.exports = "assets/11ca187a2668f290.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-pilates-3-thumb.jpg
+  var require_demo_town_cover_pilates_3_thumb = __commonJS({
+    "assets/demo/demo-town-cover-pilates-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/0118b7a56c8a18ad.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-pottery-3.jpg
+  var require_demo_town_cover_pottery_3 = __commonJS({
+    "assets/demo/demo-town-cover-pottery-3.jpg"(exports, module) {
+      module.exports = "assets/45db4431b5573c2a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-pottery-3-thumb.jpg
+  var require_demo_town_cover_pottery_3_thumb = __commonJS({
+    "assets/demo/demo-town-cover-pottery-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/264aedcf686f5889.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-leather-2.jpg
+  var require_demo_town_cover_leather_2 = __commonJS({
+    "assets/demo/demo-town-cover-leather-2.jpg"(exports, module) {
+      module.exports = "assets/b54ede243381b947.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-leather-2-thumb.jpg
+  var require_demo_town_cover_leather_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-leather-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/48e023a2d2fafc5e.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-candle-2.jpg
+  var require_demo_town_cover_candle_2 = __commonJS({
+    "assets/demo/demo-town-cover-candle-2.jpg"(exports, module) {
+      module.exports = "assets/055b23ea2d330a6b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-candle-2-thumb.jpg
+  var require_demo_town_cover_candle_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-candle-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/0b223cd777018fc8.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-painting-2.jpg
+  var require_demo_town_cover_painting_2 = __commonJS({
+    "assets/demo/demo-town-cover-painting-2.jpg"(exports, module) {
+      module.exports = "assets/50f77a7447ef5fb5.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-painting-2-thumb.jpg
+  var require_demo_town_cover_painting_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-painting-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/dbce71768a656608.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-flowerclass-1.jpg
+  var require_demo_town_cover_flowerclass_1 = __commonJS({
+    "assets/demo/demo-town-cover-flowerclass-1.jpg"(exports, module) {
+      module.exports = "assets/5fa639f6554516e6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-flowerclass-1-thumb.jpg
+  var require_demo_town_cover_flowerclass_1_thumb = __commonJS({
+    "assets/demo/demo-town-cover-flowerclass-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/502c31842b4a11ff.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-baking-1.jpg
+  var require_demo_town_cover_baking_1 = __commonJS({
+    "assets/demo/demo-town-cover-baking-1.jpg"(exports, module) {
+      module.exports = "assets/79b602adece36c14.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-baking-1-thumb.jpg
+  var require_demo_town_cover_baking_1_thumb = __commonJS({
+    "assets/demo/demo-town-cover-baking-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/331bdaa98cb6f812.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-ring-1.jpg
+  var require_demo_town_cover_ring_1 = __commonJS({
+    "assets/demo/demo-town-cover-ring-1.jpg"(exports, module) {
+      module.exports = "assets/ee1a0496de6ab867.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-ring-1-thumb.jpg
+  var require_demo_town_cover_ring_1_thumb = __commonJS({
+    "assets/demo/demo-town-cover-ring-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/7500171ddf0e5956.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-knit-1.jpg
+  var require_demo_town_cover_knit_1 = __commonJS({
+    "assets/demo/demo-town-cover-knit-1.jpg"(exports, module) {
+      module.exports = "assets/38130e75f8509812.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-knit-1-thumb.jpg
+  var require_demo_town_cover_knit_1_thumb = __commonJS({
+    "assets/demo/demo-town-cover-knit-1-thumb.jpg"(exports, module) {
+      module.exports = "assets/e3e2282524fb247f.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-stay-3.jpg
+  var require_demo_town_cover_stay_3 = __commonJS({
+    "assets/demo/demo-town-cover-stay-3.jpg"(exports, module) {
+      module.exports = "assets/12c70e0f90ff98dc.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-stay-3-thumb.jpg
+  var require_demo_town_cover_stay_3_thumb = __commonJS({
+    "assets/demo/demo-town-cover-stay-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/9126505933a2ecbc.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-practice-2.jpg
+  var require_demo_town_cover_practice_2 = __commonJS({
+    "assets/demo/demo-town-cover-practice-2.jpg"(exports, module) {
+      module.exports = "assets/e9372c9683c1a09a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-practice-2-thumb.jpg
+  var require_demo_town_cover_practice_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-practice-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/5fb65865d5271549.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-photo-2.jpg
+  var require_demo_town_cover_photo_2 = __commonJS({
+    "assets/demo/demo-town-cover-photo-2.jpg"(exports, module) {
+      module.exports = "assets/18217e6517694413.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-photo-2-thumb.jpg
+  var require_demo_town_cover_photo_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-photo-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/88d4ca3a8b7ee0dc.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-anbutter-2.jpg
+  var require_demo_town_bread_anbutter_2 = __commonJS({
+    "assets/demo/demo-town-bread-anbutter-2.jpg"(exports, module) {
+      module.exports = "assets/06693fb815e877c0.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-anbutter-2-thumb.jpg
+  var require_demo_town_bread_anbutter_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-anbutter-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/d0e2b8a1f660c80a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-ciabatta-2.jpg
+  var require_demo_town_bread_ciabatta_2 = __commonJS({
+    "assets/demo/demo-town-bread-ciabatta-2.jpg"(exports, module) {
+      module.exports = "assets/a3352ef6466bd3b2.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-ciabatta-2-thumb.jpg
+  var require_demo_town_bread_ciabatta_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-ciabatta-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/82b0f050c7ef9284.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-eggtart-2.jpg
+  var require_demo_town_bread_eggtart_2 = __commonJS({
+    "assets/demo/demo-town-bread-eggtart-2.jpg"(exports, module) {
+      module.exports = "assets/ac2b8bc6987be2a6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-eggtart-2-thumb.jpg
+  var require_demo_town_bread_eggtart_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-eggtart-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/b3fc6a07ec0cda0b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-focaccia-2.jpg
+  var require_demo_town_bread_focaccia_2 = __commonJS({
+    "assets/demo/demo-town-bread-focaccia-2.jpg"(exports, module) {
+      module.exports = "assets/f80a81049f84cb7f.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-focaccia-2-thumb.jpg
+  var require_demo_town_bread_focaccia_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-focaccia-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/a50563bb91209dd1.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-garlic-2.jpg
+  var require_demo_town_bread_garlic_2 = __commonJS({
+    "assets/demo/demo-town-bread-garlic-2.jpg"(exports, module) {
+      module.exports = "assets/e6fb89fc40b3951f.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-garlic-2-thumb.jpg
+  var require_demo_town_bread_garlic_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-garlic-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/c6d45553fbb9a2af.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-morning-roll-2.jpg
+  var require_demo_town_bread_morning_roll_2 = __commonJS({
+    "assets/demo/demo-town-bread-morning-roll-2.jpg"(exports, module) {
+      module.exports = "assets/4b7a569dd92e1b04.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-morning-roll-2-thumb.jpg
+  var require_demo_town_bread_morning_roll_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-morning-roll-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/060025e3ee966193.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-basque-3.jpg
+  var require_demo_town_cake_basque_3 = __commonJS({
+    "assets/demo/demo-town-cake-basque-3.jpg"(exports, module) {
+      module.exports = "assets/84304af3861b302c.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-basque-3-thumb.jpg
+  var require_demo_town_cake_basque_3_thumb = __commonJS({
+    "assets/demo/demo-town-cake-basque-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/e03575880402610a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-carrot-2.jpg
+  var require_demo_town_cake_carrot_2 = __commonJS({
+    "assets/demo/demo-town-cake-carrot-2.jpg"(exports, module) {
+      module.exports = "assets/ec1cd235dd150dbb.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-carrot-2-thumb.jpg
+  var require_demo_town_cake_carrot_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-carrot-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/c57435e4190a2e73.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-chocolate-3.jpg
+  var require_demo_town_cake_chocolate_3 = __commonJS({
+    "assets/demo/demo-town-cake-chocolate-3.jpg"(exports, module) {
+      module.exports = "assets/bda0c48d40a3b343.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-chocolate-3-thumb.jpg
+  var require_demo_town_cake_chocolate_3_thumb = __commonJS({
+    "assets/demo/demo-town-cake-chocolate-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/171ab2a70012f5dd.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-lettering-2.jpg
+  var require_demo_town_cake_lettering_2 = __commonJS({
+    "assets/demo/demo-town-cake-lettering-2.jpg"(exports, module) {
+      module.exports = "assets/938635c471226e7f.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-lettering-2-thumb.jpg
+  var require_demo_town_cake_lettering_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-lettering-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/80cf50eddde8f122.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-mini-2.jpg
+  var require_demo_town_cake_strawberry_mini_2 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-mini-2.jpg"(exports, module) {
+      module.exports = "assets/06ea22bc45011a9b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-mini-2-thumb.jpg
+  var require_demo_town_cake_strawberry_mini_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-mini-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/a75bc99c1c587b4a.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-roll-2.jpg
+  var require_demo_town_cake_strawberry_roll_2 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-roll-2.jpg"(exports, module) {
+      module.exports = "assets/a73c74be15079f02.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-roll-2-thumb.jpg
+  var require_demo_town_cake_strawberry_roll_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-roll-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/af41d82edf0ab15f.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-tart-2.jpg
+  var require_demo_town_cake_strawberry_tart_2 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-tart-2.jpg"(exports, module) {
+      module.exports = "assets/13bc2319854c9983.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-tart-2-thumb.jpg
+  var require_demo_town_cake_strawberry_tart_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-tart-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/9a46e8c8a9c558b9.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-tiramisu-2.jpg
+  var require_demo_town_cake_tiramisu_2 = __commonJS({
+    "assets/demo/demo-town-cake-tiramisu-2.jpg"(exports, module) {
+      module.exports = "assets/9b2ddebc6971b4cb.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-tiramisu-2-thumb.jpg
+  var require_demo_town_cake_tiramisu_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-tiramisu-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/a82a68d0ba0eba88.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-babysbreath-2.jpg
+  var require_demo_town_flower_babysbreath_2 = __commonJS({
+    "assets/demo/demo-town-flower-babysbreath-2.jpg"(exports, module) {
+      module.exports = "assets/e975f6ca8b1c32a7.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-babysbreath-2-thumb.jpg
+  var require_demo_town_flower_babysbreath_2_thumb = __commonJS({
+    "assets/demo/demo-town-flower-babysbreath-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/ae1b3b522bd887a2.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-basket-2.jpg
+  var require_demo_town_flower_basket_2 = __commonJS({
+    "assets/demo/demo-town-flower-basket-2.jpg"(exports, module) {
+      module.exports = "assets/652a7826a5faa854.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-basket-2-thumb.jpg
+  var require_demo_town_flower_basket_2_thumb = __commonJS({
+    "assets/demo/demo-town-flower-basket-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/ab511826feb59719.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-perm-2.jpg
+  var require_demo_town_hair_perm_2 = __commonJS({
+    "assets/demo/demo-town-hair-perm-2.jpg"(exports, module) {
+      module.exports = "assets/7bd1b317f4f8ad51.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-perm-2-thumb.jpg
+  var require_demo_town_hair_perm_2_thumb = __commonJS({
+    "assets/demo/demo-town-hair-perm-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/73659b2642c36f61.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-scalp-2.jpg
+  var require_demo_town_hair_scalp_2 = __commonJS({
+    "assets/demo/demo-town-hair-scalp-2.jpg"(exports, module) {
+      module.exports = "assets/d76af85a31b2e672.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-scalp-2-thumb.jpg
+  var require_demo_town_hair_scalp_2_thumb = __commonJS({
+    "assets/demo/demo-town-hair-scalp-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/3900383a5170d082.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-styling-2.jpg
+  var require_demo_town_hair_styling_2 = __commonJS({
+    "assets/demo/demo-town-hair-styling-2.jpg"(exports, module) {
+      module.exports = "assets/998a9464a0ef3452.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-hair-styling-2-thumb.jpg
+  var require_demo_town_hair_styling_2_thumb = __commonJS({
+    "assets/demo/demo-town-hair-styling-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/7459815d4fe82586.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-pilates-reformer-3.jpg
+  var require_demo_town_pilates_reformer_3 = __commonJS({
+    "assets/demo/demo-town-pilates-reformer-3.jpg"(exports, module) {
+      module.exports = "assets/946fe2ac86352b21.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-pilates-reformer-3-thumb.jpg
+  var require_demo_town_pilates_reformer_3_thumb = __commonJS({
+    "assets/demo/demo-town-pilates-reformer-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/a725b0fe9bb3cc97.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-meditation-2.jpg
+  var require_demo_town_yoga_meditation_2 = __commonJS({
+    "assets/demo/demo-town-yoga-meditation-2.jpg"(exports, module) {
+      module.exports = "assets/c5fe1a0ed259b4cc.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-meditation-2-thumb.jpg
+  var require_demo_town_yoga_meditation_2_thumb = __commonJS({
+    "assets/demo/demo-town-yoga-meditation-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/1b5b0f56b2d3212b.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-morning-2.jpg
+  var require_demo_town_yoga_morning_2 = __commonJS({
+    "assets/demo/demo-town-yoga-morning-2.jpg"(exports, module) {
+      module.exports = "assets/8996598c77357112.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-yoga-morning-2-thumb.jpg
+  var require_demo_town_yoga_morning_2_thumb = __commonJS({
+    "assets/demo/demo-town-yoga-morning-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/54dd7ba5641a73cd.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-flowerclass-2.jpg
+  var require_demo_town_cover_flowerclass_2 = __commonJS({
+    "assets/demo/demo-town-cover-flowerclass-2.jpg"(exports, module) {
+      module.exports = "assets/3599fe3eb06e0fdc.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-flowerclass-2-thumb.jpg
+  var require_demo_town_cover_flowerclass_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-flowerclass-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/12d800fac16dcf97.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-knit-2.jpg
+  var require_demo_town_cover_knit_2 = __commonJS({
+    "assets/demo/demo-town-cover-knit-2.jpg"(exports, module) {
+      module.exports = "assets/f5d21e5ca54d48c6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-knit-2-thumb.jpg
+  var require_demo_town_cover_knit_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-knit-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/2833a223c295ae9d.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-soboro-2.jpg
+  var require_demo_town_bread_soboro_2 = __commonJS({
+    "assets/demo/demo-town-bread-soboro-2.jpg"(exports, module) {
+      module.exports = "assets/26d3a39f35abeb28.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-bread-soboro-2-thumb.jpg
+  var require_demo_town_bread_soboro_2_thumb = __commonJS({
+    "assets/demo/demo-town-bread-soboro-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/8aef3c46d389e97d.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-lemon-2.jpg
+  var require_demo_town_cake_lemon_2 = __commonJS({
+    "assets/demo/demo-town-cake-lemon-2.jpg"(exports, module) {
+      module.exports = "assets/7d4c12e370ee6d72.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-lemon-2-thumb.jpg
+  var require_demo_town_cake_lemon_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-lemon-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/d32cb21b07017d11.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-latte-2.jpg
+  var require_demo_town_cake_strawberry_latte_2 = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-latte-2.jpg"(exports, module) {
+      module.exports = "assets/1caf0290a92b1f19.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cake-strawberry-latte-2-thumb.jpg
+  var require_demo_town_cake_strawberry_latte_2_thumb = __commonJS({
+    "assets/demo/demo-town-cake-strawberry-latte-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/77c9ccbdf930dc11.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-dessert-croffle-2.jpg
+  var require_demo_town_dessert_croffle_2 = __commonJS({
+    "assets/demo/demo-town-dessert-croffle-2.jpg"(exports, module) {
+      module.exports = "assets/8faa2121e320c0b8.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-dessert-croffle-2-thumb.jpg
+  var require_demo_town_dessert_croffle_2_thumb = __commonJS({
+    "assets/demo/demo-town-dessert-croffle-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/9b2dce639f73d3d6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-hydrangea-2.jpg
+  var require_demo_town_flower_hydrangea_2 = __commonJS({
+    "assets/demo/demo-town-flower-hydrangea-2.jpg"(exports, module) {
+      module.exports = "assets/f556e3143b121669.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-hydrangea-2-thumb.jpg
+  var require_demo_town_flower_hydrangea_2_thumb = __commonJS({
+    "assets/demo/demo-town-flower-hydrangea-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/26d09883a77b9749.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-pilates-mat-3.jpg
+  var require_demo_town_pilates_mat_3 = __commonJS({
+    "assets/demo/demo-town-pilates-mat-3.jpg"(exports, module) {
+      module.exports = "assets/876710d32eb09b54.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-pilates-mat-3-thumb.jpg
+  var require_demo_town_pilates_mat_3_thumb = __commonJS({
+    "assets/demo/demo-town-pilates-mat-3-thumb.jpg"(exports, module) {
+      module.exports = "assets/73e94d97636f29c0.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-plant-small-pot-2.jpg
+  var require_demo_town_plant_small_pot_2 = __commonJS({
+    "assets/demo/demo-town-plant-small-pot-2.jpg"(exports, module) {
+      module.exports = "assets/ec34678cc3ed0701.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-plant-small-pot-2-thumb.jpg
+  var require_demo_town_plant_small_pot_2_thumb = __commonJS({
+    "assets/demo/demo-town-plant-small-pot-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/7e840389b3c66366.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-baking-2.jpg
+  var require_demo_town_cover_baking_2 = __commonJS({
+    "assets/demo/demo-town-cover-baking-2.jpg"(exports, module) {
+      module.exports = "assets/138be34e1b85968c.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-baking-2-thumb.jpg
+  var require_demo_town_cover_baking_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-baking-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/2e118edd39e248e3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-hair-5.jpg
+  var require_demo_town_cover_hair_5 = __commonJS({
+    "assets/demo/demo-town-cover-hair-5.jpg"(exports, module) {
+      module.exports = "assets/3625eabde4b7fc61.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-hair-5-thumb.jpg
+  var require_demo_town_cover_hair_5_thumb = __commonJS({
+    "assets/demo/demo-town-cover-hair-5-thumb.jpg"(exports, module) {
+      module.exports = "assets/2d1a1eabe842e57d.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-pilates-4.jpg
+  var require_demo_town_cover_pilates_4 = __commonJS({
+    "assets/demo/demo-town-cover-pilates-4.jpg"(exports, module) {
+      module.exports = "assets/8cbf9d77ebaa85d6.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-pilates-4-thumb.jpg
+  var require_demo_town_cover_pilates_4_thumb = __commonJS({
+    "assets/demo/demo-town-cover-pilates-4-thumb.jpg"(exports, module) {
+      module.exports = "assets/945e60125afc5d08.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-ring-2.jpg
+  var require_demo_town_cover_ring_2 = __commonJS({
+    "assets/demo/demo-town-cover-ring-2.jpg"(exports, module) {
+      module.exports = "assets/b3652c77db714ec3.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-ring-2-thumb.jpg
+  var require_demo_town_cover_ring_2_thumb = __commonJS({
+    "assets/demo/demo-town-cover-ring-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/f165276cd5ba2f07.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-yoga-4.jpg
+  var require_demo_town_cover_yoga_4 = __commonJS({
+    "assets/demo/demo-town-cover-yoga-4.jpg"(exports, module) {
+      module.exports = "assets/842088e2fbf56e17.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-cover-yoga-4-thumb.jpg
+  var require_demo_town_cover_yoga_4_thumb = __commonJS({
+    "assets/demo/demo-town-cover-yoga-4-thumb.jpg"(exports, module) {
+      module.exports = "assets/ea85ebbeeb94b245.jpg";
+    }
+  });
+
   // assets/minisite/frames/frame-1.png
   var require_frame_1 = __commonJS({
     "assets/minisite/frames/frame-1.png"(exports, module) {
@@ -16934,7 +18852,14 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       const r = t7 === q4 ? 0 : t7.startsWith(q4) ? 1 : t7.includes(q4) ? 2 : null;
       if (r != null && (best == null || r < best)) best = r;
     }
-    return best;
+    if (best != null) return best;
+    const words = query.split(/\s+/).map(normalizeText).filter((w) => w.length > 0);
+    if (words.length < 2) return null;
+    for (const f of fields) {
+      const t7 = normalizeText(f);
+      if (t7 && words.every((w) => t7.includes(w))) return 3;
+    }
+    return null;
   }
   function searchDocs(docs, rawQuery, nowMs, perGroup = PER_GROUP) {
     const query = cleanQuery(rawQuery);
@@ -19912,6 +21837,217 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     for (const [id, p] of Object.entries(PRODUCT_PHOTOS)) out[id] = { coverAsset: p.asset, coverMeta: p.meta };
     return out;
   }
+  var asExample = (p) => ({ asset: p.asset, meta: { ...p.meta, example: true } });
+  var TOWN_PHOTOS = {
+    // 빵
+    "bread-salt-1": EXAMPLE_PHOTOS.saltBread,
+    "bread-salt-2": EXAMPLE_PHOTOS.haetteulSaltBread,
+    "bread-salt-trio-1": EXAMPLE_PHOTOS.boriSaltBreadTrio,
+    "bread-baguette-1": EXAMPLE_PHOTOS.boriSingleBaguette,
+    "bread-baguette-2": EXAMPLE_PHOTOS.haetteulBaguetteBasket,
+    "bread-baguette-3": EXAMPLE_PHOTOS.baguettePair,
+    "bread-country-1": EXAMPLE_PHOTOS.countryBread,
+    "bread-milk-1": EXAMPLE_PHOTOS.milkBread,
+    "bread-milk-2": EXAMPLE_PHOTOS.owolMorningLoaf,
+    "bread-croissant-1": EXAMPLE_PHOTOS.butterCroissant,
+    "bread-redbean-1": EXAMPLE_PHOTOS.redBeanBun,
+    // 케이크·디저트·음료
+    "cake-cream-whole-1": EXAMPLE_PHOTOS.boriCreamWholeCake,
+    "cake-strawberry-whole-1": EXAMPLE_PHOTOS.strawberryWholeCake,
+    "cake-strawberry-latte-1": asExample(AI_PHOTOS.cake),
+    "cake-basque-1": EXAMPLE_PHOTOS.basqueCheesecake,
+    "cake-chocolate-1": EXAMPLE_PHOTOS.chocolateLayerCake,
+    "bake-madeleine-1": EXAMPLE_PHOTOS.madeleinesFour,
+    "bake-cookie-box-1": EXAMPLE_PHOTOS.cookieBox,
+    "drink-handdrip-1": EXAMPLE_PHOTOS.coffeeHanddrip,
+    // 꽃
+    "flower-tulip-1": EXAMPLE_PHOTOS.blushTulips,
+    "flower-freesia-1": EXAMPLE_PHOTOS.yellowFreesias,
+    "flower-lisianthus-1": EXAMPLE_PHOTOS.lavenderLisianthus,
+    // 미용·운동·클래스·숙소
+    "hair-cut-1": EXAMPLE_PHOTOS.danjeongHaircut,
+    "hair-cut-2": EXAMPLE_PHOTOS.hairSalon,
+    "hair-color-1": EXAMPLE_PHOTOS.danjeongHairColor,
+    "yoga-class-1": EXAMPLE_PHOTOS.lessonYoga,
+    "yoga-class-2": EXAMPLE_PHOTOS.sumYogaSingleClass,
+    "pilates-reformer-1": EXAMPLE_PHOTOS.bareunApparatusPilates,
+    "pilates-mat-1": EXAMPLE_PHOTOS.bareunBeginnerMat,
+    "class-pottery-1": EXAMPLE_PHOTOS.clayWorkshop,
+    "class-wheel-1": EXAMPLE_PHOTOS.bomnalPotteryWheel,
+    "class-leather-1": EXAMPLE_PHOTOS.fingertipLeatherCardholder,
+    "class-candle-1": EXAMPLE_PHOTOS.raonCandleMaking,
+    "class-watercolor-1": EXAMPLE_PHOTOS.windowWatercolor,
+    "stay-room-1": EXAMPLE_PHOTOS.guesthouseRoom,
+    // 가게 사진
+    "cover-bakery-1": STORE_COVER_PHOTOS.bakeryMill,
+    "cover-bakery-2": STORE_COVER_PHOTOS.bakeryBori,
+    "cover-bakery-3": STORE_COVER_PHOTOS.haetteulBakery,
+    "cover-bakery-4": STORE_COVER_PHOTOS.owolBakery,
+    "cover-bakery-5": STORE_COVER_PHOTOS.pogeunMilkBread,
+    "cover-cafe-1": STORE_COVER_PHOTOS.cafeRoastery,
+    "cover-cafe-2": STORE_COVER_PHOTOS.cafeDessert,
+    "cover-cafe-3": asExample(AI_PHOTOS.cafe),
+    "cover-flower-1": STORE_COVER_PHOTOS.flowerSodam,
+    "cover-flower-2": STORE_COVER_PHOTOS.flowerStudio,
+    "cover-flower-3": STORE_COVER_PHOTOS.flowerLab,
+    "cover-hair-1": STORE_COVER_PHOTOS.salonGyeol,
+    "cover-hair-2": STORE_COVER_PHOTOS.salonUrban,
+    "cover-yoga-1": STORE_COVER_PHOTOS.studioYoga,
+    "cover-yoga-2": asExample(AI_PHOTOS.yoga),
+    "cover-pilates-1": STORE_COVER_PHOTOS.studioPilates,
+    "cover-pottery-1": STORE_COVER_PHOTOS.classPottery,
+    "cover-pottery-2": asExample(AI_PHOTOS.pottery),
+    "cover-leather-1": STORE_COVER_PHOTOS.fingertipLeather,
+    "cover-candle-1": STORE_COVER_PHOTOS.raonCandle,
+    "cover-painting-1": STORE_COVER_PHOTOS.classArt,
+    "cover-stay-1": STORE_COVER_PHOTOS.stayYard,
+    "cover-stay-2": STORE_COVER_PHOTOS.stayLounge,
+    "cover-practice-1": STORE_COVER_PHOTOS.ullimPianoRoom,
+    "cover-photo-1": STORE_COVER_PHOTOS.spacePhoto,
+    // EXP-28 새 사진(2026-12-18 창업자 제공 압축 파일 'GOODDAY-town-*' — OpenAI ChatGPT로 만든 체험판용 이미지, tools/gen_demo_photos.py exp28)
+    // 상품
+    "cake-strawberry-slice-1": example(require_demo_town_cake_strawberry_slice_1(), require_demo_town_cake_strawberry_slice_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-slice-2": example(require_demo_town_cake_strawberry_slice_2(), require_demo_town_cake_strawberry_slice_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-slice-3": example(require_demo_town_cake_strawberry_slice_3(), require_demo_town_cake_strawberry_slice_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-whole-2": example(require_demo_town_cake_strawberry_whole_2(), require_demo_town_cake_strawberry_whole_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-whole-3": example(require_demo_town_cake_strawberry_whole_3(), require_demo_town_cake_strawberry_whole_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-mini-1": example(require_demo_town_cake_strawberry_mini_1(), require_demo_town_cake_strawberry_mini_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-roll-1": example(require_demo_town_cake_strawberry_roll_1(), require_demo_town_cake_strawberry_roll_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-tart-1": example(require_demo_town_cake_strawberry_tart_1(), require_demo_town_cake_strawberry_tart_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-lettering-1": example(require_demo_town_cake_lettering_1(), require_demo_town_cake_lettering_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-cream-whole-2": example(require_demo_town_cake_cream_whole_2(), require_demo_town_cake_cream_whole_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-basque-2": example(require_demo_town_cake_basque_2(), require_demo_town_cake_basque_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-chocolate-2": example(require_demo_town_cake_chocolate_2(), require_demo_town_cake_chocolate_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-tiramisu-1": example(require_demo_town_cake_tiramisu_1(), require_demo_town_cake_tiramisu_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-lemon-1": example(require_demo_town_cake_lemon_1(), require_demo_town_cake_lemon_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-carrot-1": example(require_demo_town_cake_carrot_1(), require_demo_town_cake_carrot_1_thumb(), { x: 0.5, y: 0.55 }),
+    "dessert-croffle-1": example(require_demo_town_dessert_croffle_1(), require_demo_town_dessert_croffle_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bake-madeleine-2": example(require_demo_town_bake_madeleine_2(), require_demo_town_bake_madeleine_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bake-financier-1": example(require_demo_town_bake_financier_1(), require_demo_town_bake_financier_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bake-cookie-box-2": example(require_demo_town_bake_cookie_box_2(), require_demo_town_bake_cookie_box_2_thumb(), { x: 0.5, y: 0.55 }),
+    "drink-latte-1": example(require_demo_town_drink_latte_1(), require_demo_town_drink_latte_1_thumb(), { x: 0.5, y: 0.55 }),
+    "drink-handdrip-2": example(require_demo_town_drink_handdrip_2(), require_demo_town_drink_handdrip_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-salt-3": example(require_demo_town_bread_salt_3(), require_demo_town_bread_salt_3_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-salt-4": example(require_demo_town_bread_salt_4(), require_demo_town_bread_salt_4_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-salt-trio-2": example(require_demo_town_bread_salt_trio_2(), require_demo_town_bread_salt_trio_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-baguette-4": example(require_demo_town_bread_baguette_4(), require_demo_town_bread_baguette_4_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-country-2": example(require_demo_town_bread_country_2(), require_demo_town_bread_country_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-milk-3": example(require_demo_town_bread_milk_3(), require_demo_town_bread_milk_3_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-croissant-2": example(require_demo_town_bread_croissant_2(), require_demo_town_bread_croissant_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-redbean-2": example(require_demo_town_bread_redbean_2(), require_demo_town_bread_redbean_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-bagel-1": example(require_demo_town_bread_bagel_1(), require_demo_town_bread_bagel_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-bagel-2": example(require_demo_town_bread_bagel_2(), require_demo_town_bread_bagel_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-anbutter-1": example(require_demo_town_bread_anbutter_1(), require_demo_town_bread_anbutter_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-soboro-1": example(require_demo_town_bread_soboro_1(), require_demo_town_bread_soboro_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-cream-1": example(require_demo_town_bread_cream_1(), require_demo_town_bread_cream_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-garlic-1": example(require_demo_town_bread_garlic_1(), require_demo_town_bread_garlic_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-eggtart-1": example(require_demo_town_bread_eggtart_1(), require_demo_town_bread_eggtart_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-ciabatta-1": example(require_demo_town_bread_ciabatta_1(), require_demo_town_bread_ciabatta_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-focaccia-1": example(require_demo_town_bread_focaccia_1(), require_demo_town_bread_focaccia_1_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-morning-roll-1": example(require_demo_town_bread_morning_roll_1(), require_demo_town_bread_morning_roll_1_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-tulip-2": example(require_demo_town_flower_tulip_2(), require_demo_town_flower_tulip_2_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-rose-1": example(require_demo_town_flower_rose_1(), require_demo_town_flower_rose_1_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-rose-2": example(require_demo_town_flower_rose_2(), require_demo_town_flower_rose_2_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-bouquet-small-1": example(require_demo_town_flower_bouquet_small_1(), require_demo_town_flower_bouquet_small_1_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-bouquet-small-2": example(require_demo_town_flower_bouquet_small_2(), require_demo_town_flower_bouquet_small_2_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-babysbreath-1": example(require_demo_town_flower_babysbreath_1(), require_demo_town_flower_babysbreath_1_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-hydrangea-1": example(require_demo_town_flower_hydrangea_1(), require_demo_town_flower_hydrangea_1_thumb(), { x: 0.5, y: 0.55 }),
+    "plant-small-pot-1": example(require_demo_town_plant_small_pot_1(), require_demo_town_plant_small_pot_1_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-basket-1": example(require_demo_town_flower_basket_1(), require_demo_town_flower_basket_1_thumb(), { x: 0.5, y: 0.55 }),
+    "hair-cut-3": example(require_demo_town_hair_cut_3(), require_demo_town_hair_cut_3_thumb(), { x: 0.5, y: 0.55 }),
+    "hair-color-2": example(require_demo_town_hair_color_2(), require_demo_town_hair_color_2_thumb(), { x: 0.5, y: 0.55 }),
+    "hair-perm-1": example(require_demo_town_hair_perm_1(), require_demo_town_hair_perm_1_thumb(), { x: 0.5, y: 0.55 }),
+    "hair-scalp-1": example(require_demo_town_hair_scalp_1(), require_demo_town_hair_scalp_1_thumb(), { x: 0.5, y: 0.55 }),
+    "hair-styling-1": example(require_demo_town_hair_styling_1(), require_demo_town_hair_styling_1_thumb(), { x: 0.5, y: 0.55 }),
+    "yoga-class-3": example(require_demo_town_yoga_class_3(), require_demo_town_yoga_class_3_thumb(), { x: 0.5, y: 0.55 }),
+    "yoga-morning-1": example(require_demo_town_yoga_morning_1(), require_demo_town_yoga_morning_1_thumb(), { x: 0.5, y: 0.55 }),
+    "yoga-meditation-1": example(require_demo_town_yoga_meditation_1(), require_demo_town_yoga_meditation_1_thumb(), { x: 0.5, y: 0.55 }),
+    "pilates-reformer-2": example(require_demo_town_pilates_reformer_2(), require_demo_town_pilates_reformer_2_thumb(), { x: 0.5, y: 0.55 }),
+    "pilates-mat-2": example(require_demo_town_pilates_mat_2(), require_demo_town_pilates_mat_2_thumb(), { x: 0.5, y: 0.55 }),
+    "class-pottery-2": example(require_demo_town_class_pottery_2(), require_demo_town_class_pottery_2_thumb(), { x: 0.5, y: 0.55 }),
+    "class-wheel-2": example(require_demo_town_class_wheel_2(), require_demo_town_class_wheel_2_thumb(), { x: 0.5, y: 0.55 }),
+    "class-leather-2": example(require_demo_town_class_leather_2(), require_demo_town_class_leather_2_thumb(), { x: 0.5, y: 0.55 }),
+    "class-candle-2": example(require_demo_town_class_candle_2(), require_demo_town_class_candle_2_thumb(), { x: 0.5, y: 0.55 }),
+    "class-watercolor-2": example(require_demo_town_class_watercolor_2(), require_demo_town_class_watercolor_2_thumb(), { x: 0.5, y: 0.55 }),
+    "class-flower-1": example(require_demo_town_class_flower_1(), require_demo_town_class_flower_1_thumb(), { x: 0.5, y: 0.55 }),
+    "class-flower-2": example(require_demo_town_class_flower_2(), require_demo_town_class_flower_2_thumb(), { x: 0.5, y: 0.55 }),
+    "class-baking-1": example(require_demo_town_class_baking_1(), require_demo_town_class_baking_1_thumb(), { x: 0.5, y: 0.55 }),
+    "class-ring-1": example(require_demo_town_class_ring_1(), require_demo_town_class_ring_1_thumb(), { x: 0.5, y: 0.55 }),
+    "class-knit-1": example(require_demo_town_class_knit_1(), require_demo_town_class_knit_1_thumb(), { x: 0.5, y: 0.55 }),
+    "stay-room-2": example(require_demo_town_stay_room_2(), require_demo_town_stay_room_2_thumb(), { x: 0.5, y: 0.55 }),
+    "stay-room-3": example(require_demo_town_stay_room_3(), require_demo_town_stay_room_3_thumb(), { x: 0.5, y: 0.55 }),
+    "space-practice-1": example(require_demo_town_space_practice_1(), require_demo_town_space_practice_1_thumb(), { x: 0.5, y: 0.55 }),
+    "space-practice-2": example(require_demo_town_space_practice_2(), require_demo_town_space_practice_2_thumb(), { x: 0.5, y: 0.55 }),
+    "space-photo-1": example(require_demo_town_space_photo_1(), require_demo_town_space_photo_1_thumb(), { x: 0.5, y: 0.55 }),
+    "drink-milktea-1": example(require_demo_town_drink_milktea_1(), require_demo_town_drink_milktea_1_thumb(), { x: 0.5, y: 0.55 }),
+    // 가게 사진
+    "cover-bakery-6": cover(require_demo_town_cover_bakery_6(), require_demo_town_cover_bakery_6_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-bakery-7": cover(require_demo_town_cover_bakery_7(), require_demo_town_cover_bakery_7_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-bakery-8": cover(require_demo_town_cover_bakery_8(), require_demo_town_cover_bakery_8_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-cafe-4": cover(require_demo_town_cover_cafe_4(), require_demo_town_cover_cafe_4_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-cafe-5": cover(require_demo_town_cover_cafe_5(), require_demo_town_cover_cafe_5_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-cafe-6": cover(require_demo_town_cover_cafe_6(), require_demo_town_cover_cafe_6_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-cake-1": cover(require_demo_town_cover_cake_1(), require_demo_town_cover_cake_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-cake-2": cover(require_demo_town_cover_cake_2(), require_demo_town_cover_cake_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-cake-3": cover(require_demo_town_cover_cake_3(), require_demo_town_cover_cake_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-flower-4": cover(require_demo_town_cover_flower_4(), require_demo_town_cover_flower_4_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-flower-5": cover(require_demo_town_cover_flower_5(), require_demo_town_cover_flower_5_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-hair-3": cover(require_demo_town_cover_hair_3(), require_demo_town_cover_hair_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-hair-4": cover(require_demo_town_cover_hair_4(), require_demo_town_cover_hair_4_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-yoga-3": cover(require_demo_town_cover_yoga_3(), require_demo_town_cover_yoga_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-pilates-2": cover(require_demo_town_cover_pilates_2(), require_demo_town_cover_pilates_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-pilates-3": cover(require_demo_town_cover_pilates_3(), require_demo_town_cover_pilates_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-pottery-3": cover(require_demo_town_cover_pottery_3(), require_demo_town_cover_pottery_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-leather-2": cover(require_demo_town_cover_leather_2(), require_demo_town_cover_leather_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-candle-2": cover(require_demo_town_cover_candle_2(), require_demo_town_cover_candle_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-painting-2": cover(require_demo_town_cover_painting_2(), require_demo_town_cover_painting_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-flowerclass-1": cover(require_demo_town_cover_flowerclass_1(), require_demo_town_cover_flowerclass_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-baking-1": cover(require_demo_town_cover_baking_1(), require_demo_town_cover_baking_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-ring-1": cover(require_demo_town_cover_ring_1(), require_demo_town_cover_ring_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-knit-1": cover(require_demo_town_cover_knit_1(), require_demo_town_cover_knit_1_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-stay-3": cover(require_demo_town_cover_stay_3(), require_demo_town_cover_stay_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-practice-2": cover(require_demo_town_cover_practice_2(), require_demo_town_cover_practice_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-photo-2": cover(require_demo_town_cover_photo_2(), require_demo_town_cover_photo_2_thumb(), { x: 0.5, y: 0.55 }),
+    // EXP-28 두 번째 묶음(2026-12-19 창업자 제공 압축 파일 'GOODDAY-town-3-1·3-2' — OpenAI ChatGPT로 만든 체험판용 이미지, tools/gen_demo_photos.py exp28b)
+    "bread-anbutter-2": example(require_demo_town_bread_anbutter_2(), require_demo_town_bread_anbutter_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-ciabatta-2": example(require_demo_town_bread_ciabatta_2(), require_demo_town_bread_ciabatta_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-eggtart-2": example(require_demo_town_bread_eggtart_2(), require_demo_town_bread_eggtart_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-focaccia-2": example(require_demo_town_bread_focaccia_2(), require_demo_town_bread_focaccia_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-garlic-2": example(require_demo_town_bread_garlic_2(), require_demo_town_bread_garlic_2_thumb(), { x: 0.5, y: 0.55 }),
+    "bread-morning-roll-2": example(require_demo_town_bread_morning_roll_2(), require_demo_town_bread_morning_roll_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-basque-3": example(require_demo_town_cake_basque_3(), require_demo_town_cake_basque_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-carrot-2": example(require_demo_town_cake_carrot_2(), require_demo_town_cake_carrot_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-chocolate-3": example(require_demo_town_cake_chocolate_3(), require_demo_town_cake_chocolate_3_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-lettering-2": example(require_demo_town_cake_lettering_2(), require_demo_town_cake_lettering_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-mini-2": example(require_demo_town_cake_strawberry_mini_2(), require_demo_town_cake_strawberry_mini_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-roll-2": example(require_demo_town_cake_strawberry_roll_2(), require_demo_town_cake_strawberry_roll_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-tart-2": example(require_demo_town_cake_strawberry_tart_2(), require_demo_town_cake_strawberry_tart_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-tiramisu-2": example(require_demo_town_cake_tiramisu_2(), require_demo_town_cake_tiramisu_2_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-babysbreath-2": example(require_demo_town_flower_babysbreath_2(), require_demo_town_flower_babysbreath_2_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-basket-2": example(require_demo_town_flower_basket_2(), require_demo_town_flower_basket_2_thumb(), { x: 0.5, y: 0.55 }),
+    "hair-perm-2": example(require_demo_town_hair_perm_2(), require_demo_town_hair_perm_2_thumb(), { x: 0.5, y: 0.55 }),
+    "hair-scalp-2": example(require_demo_town_hair_scalp_2(), require_demo_town_hair_scalp_2_thumb(), { x: 0.5, y: 0.55 }),
+    "hair-styling-2": example(require_demo_town_hair_styling_2(), require_demo_town_hair_styling_2_thumb(), { x: 0.5, y: 0.55 }),
+    "pilates-reformer-3": example(require_demo_town_pilates_reformer_3(), require_demo_town_pilates_reformer_3_thumb(), { x: 0.5, y: 0.55 }),
+    "yoga-meditation-2": example(require_demo_town_yoga_meditation_2(), require_demo_town_yoga_meditation_2_thumb(), { x: 0.5, y: 0.55 }),
+    "yoga-morning-2": example(require_demo_town_yoga_morning_2(), require_demo_town_yoga_morning_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-flowerclass-2": cover(require_demo_town_cover_flowerclass_2(), require_demo_town_cover_flowerclass_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-knit-2": cover(require_demo_town_cover_knit_2(), require_demo_town_cover_knit_2_thumb(), { x: 0.5, y: 0.55 }),
+    // EXP-28 세 번째 묶음(2026-12-19 창업자 제공 압축 파일 'GOODDAY-town-4' — OpenAI ChatGPT로 만든 체험판용 이미지, tools/gen_demo_photos.py exp28c)
+    "bread-soboro-2": example(require_demo_town_bread_soboro_2(), require_demo_town_bread_soboro_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-lemon-2": example(require_demo_town_cake_lemon_2(), require_demo_town_cake_lemon_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cake-strawberry-latte-2": example(require_demo_town_cake_strawberry_latte_2(), require_demo_town_cake_strawberry_latte_2_thumb(), { x: 0.5, y: 0.55 }),
+    "dessert-croffle-2": example(require_demo_town_dessert_croffle_2(), require_demo_town_dessert_croffle_2_thumb(), { x: 0.5, y: 0.55 }),
+    "flower-hydrangea-2": example(require_demo_town_flower_hydrangea_2(), require_demo_town_flower_hydrangea_2_thumb(), { x: 0.5, y: 0.55 }),
+    "pilates-mat-3": example(require_demo_town_pilates_mat_3(), require_demo_town_pilates_mat_3_thumb(), { x: 0.5, y: 0.55 }),
+    "plant-small-pot-2": example(require_demo_town_plant_small_pot_2(), require_demo_town_plant_small_pot_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-baking-2": cover(require_demo_town_cover_baking_2(), require_demo_town_cover_baking_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-hair-5": cover(require_demo_town_cover_hair_5(), require_demo_town_cover_hair_5_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-pilates-4": cover(require_demo_town_cover_pilates_4(), require_demo_town_cover_pilates_4_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-ring-2": cover(require_demo_town_cover_ring_2(), require_demo_town_cover_ring_2_thumb(), { x: 0.5, y: 0.55 }),
+    "cover-yoga-4": cover(require_demo_town_cover_yoga_4(), require_demo_town_cover_yoga_4_thumb(), { x: 0.5, y: 0.55 })
+  };
+  var TOWN_PHOTO_KEYS = new Set(Object.keys(TOWN_PHOTOS));
 
   // src/features/explore/detailSearch.ts
   var TERM_MAX = 20;
@@ -21067,7 +23203,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     if (exploreRoute(bounds) !== "pins") throw areaTooLarge();
     if (deps3.dataSource === "demo") {
       const now2 = deps3.nowMs();
-      return demoNeighborhoodPage(deps3.demoStores(now2), bounds, opts, now2);
+      return demoNeighborhoodPage(deps3.demoStores(now2, bounds), bounds, opts, now2);
     }
     const args = neighborhoodArgs(bounds, opts);
     const { data: data2, error } = await deps3.db().rpc("explore_stores", args);
@@ -25720,6 +27856,626 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     return publicStoreQuery(deps3, storeId, opportunityId);
   }
 
+  // src/features/explore/demoTownCatalog.ts
+  var NAME_WORDS = [
+    "\uC628\uAE30",
+    "\uC18C\uBCF5",
+    "\uB2EC\uBE5B",
+    "\uAD6C\uB984",
+    "\uBC14\uB78C",
+    "\uD587\uBCD5",
+    "\uBAA8\uD241\uC774",
+    "\uB450\uB808",
+    "\uC0C8\uBCBD",
+    "\uB178\uC744",
+    "\uC5EC\uB984",
+    "\uAC00\uC744",
+    "\uACA8\uC6B8",
+    "\uBD04\uBE44",
+    "\uC774\uC2AC",
+    "\uC232\uC18D",
+    "\uB098\uBB34",
+    "\uB4E4\uD480",
+    "\uB2F4\uC7A5",
+    "\uB9C8\uB8E8",
+    "\uB465\uADFC",
+    "\uC18C\uC18C",
+    "\uB2F4\uBC31",
+    "\uACE0\uC6B4",
+    "\uB2E4\uC815",
+    "\uBC18\uB2EC",
+    "\uBCC4\uBE5B",
+    "\uC740\uD558",
+    "\uB2E8\uBE44",
+    "\uBAA8\uB798",
+    "\uD558\uB298",
+    "\uBB3C\uACB0",
+    "\uC218\uC218",
+    "\uBC00\uBC2D",
+    "\uBCF4\uB984",
+    "\uD55C\uACB0",
+    "\uB298\uBD04",
+    "\uB3C4\uB2F4",
+    "\uB2E4\uC628",
+    "\uC724\uC2AC",
+    "\uC544\uB77C",
+    "\uAF43\uB2F4",
+    "\uD574\uB2F4",
+    "\uC815\uC6D0",
+    "\uB3D9\uADF8\uB77C\uBBF8",
+    "\uC544\uCE68",
+    "\uC800\uB141",
+    "\uC0B0\uCC45",
+    "\uC5F0\uB450",
+    "\uC624\uB80C\uC9C0",
+    "\uB808\uBAAC",
+    "\uCCB4\uB9AC",
+    "\uC62C\uB9AC\uBE0C",
+    "\uB77C\uC784",
+    "\uBBFC\uD2B8",
+    "\uCF54\uCF54",
+    "\uD3EC\uB3C4",
+    "\uC790\uB450",
+    "\uC0B4\uAD6C",
+    "\uD638\uB450",
+    "\uBCF4\uB9AC\uC218",
+    "\uC194\uBC29\uC6B8"
+  ];
+  var BREAD_COND = ["\uAC00\uAC8C\uC5D0\uC11C \uBC1B\uC544 \uAC00\uAE30", "\uD3EC\uC7A5\uD574 \uB4DC\uB824\uC694", "\uC624\uB298 \uAD6C\uC6B4 \uBE75\uC774\uC5D0\uC694"];
+  var CAFE_COND = ["\uD3EC\uC7A5\uD560 \uC218 \uC788\uC5B4\uC694", "\uB9E4\uC7A5\uC5D0\uC11C \uB4DC\uC154\uB3C4 \uB3FC\uC694"];
+  var TOWN_THEMES = [
+    {
+      id: "bakery",
+      category: "bakery",
+      weight: 16,
+      suffixes: ["\uBCA0\uC774\uCEE4\uB9AC", "\uBE75\uC9D1", "\uC81C\uACFC", "\uBE0C\uB808\uB4DC", "\uBE75\uACF5\uBC29"],
+      intros: ["\uB9E4\uC77C \uC544\uCE68 \uAD7D\uB294 \uB3D9\uB124 \uBE75\uC9D1\uC774\uC5D0\uC694.", "\uBC84\uD130\uC640 \uBC00\uAC00\uB8E8\uB97C \uACE0\uB974\uACE0 \uACE8\uB77C \uAD7D\uB294 \uC791\uC740 \uBE75\uC9D1\uC774\uC5D0\uC694.", "\uC624\uD6C4\uC5D0\uB3C4 \uAC13 \uAD6C\uC6B4 \uBE75\uC774 \uB098\uC624\uB294 \uBE75\uC9D1\uC774\uC5D0\uC694."],
+      covers: ["cover-bakery-1", "cover-bakery-2", "cover-bakery-3", "cover-bakery-4", "cover-bakery-5", "cover-bakery-6", "cover-bakery-7", "cover-bakery-8"],
+      conditions: BREAD_COND,
+      offers: [
+        { title: "\uAC13 \uAD6C\uC6B4 \uC18C\uAE08\uBE75", kind: "goods", price: [2500, 3500], unit: "\uAC1C", menu: "\uC18C\uAE08\uBE75", photos: ["bread-salt-1", "bread-salt-2", "bread-salt-3", "bread-salt-4"] },
+        { title: "\uC18C\uAE08\uBE75 3\uAC1C \uBB36\uC74C", kind: "goods", price: [7500, 9e3], unit: "\uBB36\uC74C", detail: "3\uAC1C \uAD6C\uC131", photos: ["bread-salt-trio-1", "bread-salt-trio-2"] },
+        { title: "\uBC14\uAC8C\uD2B8", kind: "goods", price: [3500, 4500], unit: "\uAC1C", menu: "\uBC14\uAC8C\uD2B8", photos: ["bread-baguette-1", "bread-baguette-2", "bread-baguette-3", "bread-baguette-4"] },
+        { title: "\uC2DC\uACE8\uBE75", kind: "goods", price: [6e3, 8e3], unit: "\uAC1C", menu: "\uC2DC\uACE8\uBE75", photos: ["bread-country-1", "bread-country-2"] },
+        { title: "\uC6B0\uC720\uC2DD\uBE75", kind: "goods", price: [4500, 6e3], unit: "\uAC1C", menu: "\uC6B0\uC720\uC2DD\uBE75", photos: ["bread-milk-1", "bread-milk-2", "bread-milk-3"] },
+        { title: "\uBC84\uD130 \uD06C\uB8E8\uC544\uC0C1", kind: "goods", price: [3500, 4500], unit: "\uAC1C", menu: "\uBC84\uD130 \uD06C\uB8E8\uC544\uC0C1", photos: ["bread-croissant-1", "bread-croissant-2"] },
+        { title: "\uB2E8\uD325\uBE75", kind: "goods", price: [2500, 3200], unit: "\uAC1C", menu: "\uB2E8\uD325\uBE75", photos: ["bread-redbean-1", "bread-redbean-2"] },
+        { title: "\uD50C\uB808\uC778 \uBCA0\uC774\uAE00", kind: "goods", price: [3e3, 3800], unit: "\uAC1C", menu: "\uBCA0\uC774\uAE00", photos: ["bread-bagel-1", "bread-bagel-2"] },
+        { title: "\uC559\uBC84\uD130", kind: "goods", price: [3800, 4500], unit: "\uAC1C", menu: "\uC559\uBC84\uD130", photos: ["bread-anbutter-1", "bread-anbutter-2"] },
+        { title: "\uC18C\uBCF4\uB85C\uBE75", kind: "goods", price: [2200, 2800], unit: "\uAC1C", menu: "\uC18C\uBCF4\uB85C\uBE75", photos: ["bread-soboro-1", "bread-soboro-2"] },
+        { title: "\uD06C\uB9BC\uBE75", kind: "goods", price: [2500, 3200], unit: "\uAC1C", menu: "\uD06C\uB9BC\uBE75", photos: ["bread-cream-1"] },
+        { title: "\uB9C8\uB298\uBE75", kind: "goods", price: [4e3, 5e3], unit: "\uBD09\uC9C0", photos: ["bread-garlic-1", "bread-garlic-2"] },
+        { title: "\uC5D0\uADF8\uD0C0\uB974\uD2B8 2\uAC1C", kind: "goods", price: [5e3, 6e3], unit: "\uC0C1\uC790", photos: ["bread-eggtart-1", "bread-eggtart-2"] },
+        { title: "\uCE58\uC544\uBC14\uD0C0", kind: "goods", price: [3500, 4500], unit: "\uAC1C", menu: "\uCE58\uC544\uBC14\uD0C0", photos: ["bread-ciabatta-1", "bread-ciabatta-2"] },
+        { title: "\uD3EC\uCE74\uCE58\uC544", kind: "goods", price: [4500, 5500], unit: "\uAC1C", menu: "\uD3EC\uCE74\uCE58\uC544", photos: ["bread-focaccia-1", "bread-focaccia-2"] },
+        { title: "\uBAA8\uB2DD\uBE75 6\uAC1C", kind: "goods", price: [4e3, 5e3], unit: "\uBD09\uC9C0", photos: ["bread-morning-roll-1", "bread-morning-roll-2"] },
+        { title: "\uB0B4\uC77C \uC544\uCE68 \uC2DD\uBE75 \uBBF8\uB9AC \uB2F4\uAE30", kind: "preorder", price: null, benefit: "\uBBF8\uB9AC \uB2F4\uC73C\uBA74 \uC7BC\uC744 \uB4DC\uB824\uC694", photos: ["bread-milk-1", "bread-milk-2", "bread-milk-3"] }
+      ],
+      menu: [{ name: "\uD640 \uCF00\uC774\uD06C \uC8FC\uBB38", kind: "preorder", priceKind: "varies", description: "\uD06C\uAE30\uC640 \uC7A5\uC2DD\uC5D0 \uB530\uB77C \uAC12\uC774 \uB2EC\uB77C\uC694.", photos: ["cake-cream-whole-1", "cake-cream-whole-2"] }]
+    },
+    {
+      id: "cafe",
+      category: "dessert",
+      weight: 14,
+      suffixes: ["\uCE74\uD398", "\uCEE4\uD53C", "\uB85C\uC2A4\uD130\uB9AC", "\uB514\uC800\uD2B8 \uCE74\uD398", "\uCC3B\uC9D1"],
+      intros: ["\uCEE4\uD53C\uC640 \uC791\uC740 \uB514\uC800\uD2B8\uB97C \uB0B4\uB294 \uB3D9\uB124 \uCE74\uD398\uC608\uC694.", "\uCC3D\uAC00 \uC790\uB9AC\uAC00 \uB113\uC740 \uACE8\uBAA9 \uCE74\uD398\uC608\uC694.", "\uC6D0\uB450\uB97C \uC9C1\uC811 \uBCF6\uB294 \uC791\uC740 \uCE74\uD398\uC608\uC694."],
+      covers: ["cover-cafe-1", "cover-cafe-2", "cover-cafe-3", "cover-cafe-4", "cover-cafe-5", "cover-cafe-6"],
+      conditions: CAFE_COND,
+      offers: [
+        { title: "\uD578\uB4DC\uB4DC\uB9BD \uCEE4\uD53C \uD55C \uC794", kind: "goods", price: [4500, 6e3], unit: "\uC794", menu: "\uD578\uB4DC\uB4DC\uB9BD \uCEE4\uD53C", photos: ["drink-handdrip-1", "drink-handdrip-2"] },
+        { title: "\uB538\uAE30 \uC870\uAC01 \uCF00\uC774\uD06C\uC640 \uB77C\uB5BC", kind: "goods", price: [11e3, 13e3], unit: "\uC138\uD2B8", photos: ["cake-strawberry-latte-1", "cake-strawberry-latte-2"] },
+        { title: "\uBC14\uC2A4\uD06C \uCE58\uC988\uCF00\uC774\uD06C \uD55C \uC870\uAC01", kind: "goods", price: [6e3, 7e3], unit: "\uC870\uAC01", menu: "\uBC14\uC2A4\uD06C \uCE58\uC988\uCF00\uC774\uD06C", photos: ["cake-basque-1", "cake-basque-2"] },
+        { title: "\uCD08\uCF5C\uB9BF \uCF00\uC774\uD06C \uD55C \uC870\uAC01", kind: "goods", price: [6500, 7500], unit: "\uC870\uAC01", menu: "\uCD08\uCF5C\uB9BF \uCF00\uC774\uD06C", photos: ["cake-chocolate-1", "cake-chocolate-2", "cake-chocolate-3"] },
+        { title: "\uB9C8\uB4E4\uB80C 4\uAC1C", kind: "goods", price: [5500, 6500], unit: "\uC0C1\uC790", photos: ["bake-madeleine-1", "bake-madeleine-2"] },
+        { title: "\uCFE0\uD0A4 \uC0C1\uC790", kind: "goods", price: [8e3, 1e4], unit: "\uC0C1\uC790", photos: ["bake-cookie-box-1", "bake-cookie-box-2"] },
+        { title: "\uCE74\uD398\uB77C\uB5BC", kind: "goods", price: [5e3, 5500], unit: "\uC794", menu: "\uCE74\uD398\uB77C\uB5BC", photos: ["drink-latte-1"] },
+        { title: "\uD06C\uB85C\uD50C", kind: "goods", price: [5500, 6500], unit: "\uAC1C", menu: "\uD06C\uB85C\uD50C", photos: ["dessert-croffle-1", "dessert-croffle-2"] },
+        { title: "\uD2F0\uB77C\uBBF8\uC218 \uD55C \uC870\uAC01", kind: "goods", price: [6500, 7500], unit: "\uC870\uAC01", menu: "\uD2F0\uB77C\uBBF8\uC218", photos: ["cake-tiramisu-1", "cake-tiramisu-2"] },
+        { title: "\uD718\uB0AD\uC2DC\uC5D0 3\uAC1C", kind: "goods", price: [6e3, 7e3], unit: "\uC0C1\uC790", photos: ["bake-financier-1"] },
+        { title: "\uB808\uBAAC \uD30C\uC6B4\uB4DC\uCF00\uC774\uD06C", kind: "goods", price: [5e3, 6e3], unit: "\uC870\uAC01", photos: ["cake-lemon-1"] },
+        // 통째 사진(cake-lemon-2)은 '조각' 상품이 아니라 한 덩이 상품에만
+        { title: "\uB808\uBAAC \uD30C\uC6B4\uB4DC\uCF00\uC774\uD06C \uD55C \uB369\uC774", kind: "goods", price: [16e3, 2e4], unit: "\uAC1C", photos: ["cake-lemon-2"] },
+        { title: "\uB2F9\uADFC \uCF00\uC774\uD06C \uD55C \uC870\uAC01", kind: "goods", price: [6500, 7500], unit: "\uC870\uAC01", menu: "\uB2F9\uADFC \uCF00\uC774\uD06C", photos: ["cake-carrot-1"] }
+      ],
+      menu: [{ name: "\uBC00\uD06C\uD2F0", kind: "goods", priceKind: "fixed", price: [5500, 6e3], photos: ["drink-milktea-1"] }]
+    },
+    {
+      id: "cake",
+      category: "dessert",
+      weight: 10,
+      suffixes: ["\uCF00\uC774\uD06C", "\uCF00\uC774\uD06C \uD558\uC6B0\uC2A4", "\uACFC\uC790\uC810", "\uB514\uC800\uD2B8"],
+      intros: ["\uC0DD\uD06C\uB9BC \uCF00\uC774\uD06C\uB97C \uB9E4\uC77C \uB9CC\uB4DC\uB294 \uC791\uC740 \uCF00\uC774\uD06C \uAC00\uAC8C\uC608\uC694.", "\uC81C\uCCA0 \uACFC\uC77C\uB85C \uCF00\uC774\uD06C\uB97C \uB9CC\uB4DC\uB294 \uAC00\uAC8C\uC608\uC694.", "\uC8FC\uBB38 \uCF00\uC774\uD06C\uC640 \uC870\uAC01 \uCF00\uC774\uD06C\uB97C \uD30C\uB294 \uAC00\uAC8C\uC608\uC694."],
+      covers: ["cover-cake-1", "cover-cake-2", "cover-cake-3", "cover-cafe-2", "cover-cafe-3"],
+      conditions: ["\uD3EC\uC7A5\uD574 \uB4DC\uB824\uC694", "\uBCF4\uB0C9 \uD329\uC744 \uB123\uC5B4 \uB4DC\uB824\uC694"],
+      offers: [
+        { title: "\uB538\uAE30 \uCF00\uC774\uD06C \uD55C \uC870\uAC01", kind: "goods", price: [6500, 8e3], unit: "\uC870\uAC01", menu: "\uB538\uAE30 \uCF00\uC774\uD06C \uC870\uAC01", photos: ["cake-strawberry-slice-1", "cake-strawberry-slice-2", "cake-strawberry-slice-3"] },
+        { title: "\uB538\uAE30 \uC0DD\uD06C\uB9BC \uD640\uCF00\uC774\uD06C", kind: "goods", price: [32e3, 42e3], unit: "\uAC1C", menu: "\uB538\uAE30 \uC0DD\uD06C\uB9BC \uCF00\uC774\uD06C", photos: ["cake-strawberry-whole-1", "cake-strawberry-whole-2", "cake-strawberry-whole-3"] },
+        { title: "\uBBF8\uB2C8 \uB538\uAE30 \uCF00\uC774\uD06C", kind: "goods", price: [16e3, 22e3], unit: "\uAC1C", photos: ["cake-strawberry-mini-1", "cake-strawberry-mini-2"] },
+        { title: "\uB538\uAE30 \uB864\uCF00\uC774\uD06C", kind: "goods", price: [18e3, 24e3], unit: "\uAC1C", photos: ["cake-strawberry-roll-1", "cake-strawberry-roll-2"] },
+        { title: "\uB538\uAE30 \uD0C0\uB974\uD2B8", kind: "goods", price: [7e3, 8500], unit: "\uAC1C", photos: ["cake-strawberry-tart-1", "cake-strawberry-tart-2"] },
+        { title: "\uC0DD\uD06C\uB9BC \uCF00\uC774\uD06C", kind: "goods", price: [28e3, 36e3], unit: "\uAC1C", menu: "\uC0DD\uD06C\uB9BC \uCF00\uC774\uD06C", photos: ["cake-cream-whole-1", "cake-cream-whole-2"] },
+        { title: "\uBC14\uC2A4\uD06C \uCE58\uC988\uCF00\uC774\uD06C \uD55C \uC870\uAC01", kind: "goods", price: [6e3, 7e3], unit: "\uC870\uAC01", photos: ["cake-basque-1", "cake-basque-2"] },
+        { title: "\uCD08\uCF5C\uB9BF \uCF00\uC774\uD06C \uD55C \uC870\uAC01", kind: "goods", price: [6500, 7500], unit: "\uC870\uAC01", photos: ["cake-chocolate-1", "cake-chocolate-2", "cake-chocolate-3"] },
+        // 통째 사진(cake-basque-3·cake-carrot-2)은 '한 조각' 상품이 아니라 홀케이크 상품에만
+        { title: "\uBC14\uC2A4\uD06C \uCE58\uC988\uCF00\uC774\uD06C \uD640", kind: "goods", price: [28e3, 34e3], unit: "\uAC1C", photos: ["cake-basque-3"] },
+        { title: "\uB2F9\uADFC \uCF00\uC774\uD06C \uD640", kind: "goods", price: [3e4, 36e3], unit: "\uAC1C", photos: ["cake-carrot-2"] },
+        { title: "\uB808\uD130\uB9C1 \uCF00\uC774\uD06C \uBBF8\uB9AC \uB2F4\uAE30", kind: "preorder", price: null, benefit: "\uBBF8\uB9AC \uB2F4\uC73C\uBA74 \uCD08\uB97C \uB4DC\uB824\uC694", photos: ["cake-lettering-1", "cake-lettering-2"] }
+      ],
+      menu: []
+    },
+    {
+      id: "flower",
+      category: "flower",
+      weight: 9,
+      suffixes: ["\uAF43\uC9D1", "\uD50C\uB77C\uC6CC", "\uAF43\uBC29", "\uAC00\uB4DC\uB2DD"],
+      intros: ["\uACC4\uC808 \uAF43\uACFC \uC791\uC740 \uD654\uBD84\uC744 \uD30C\uB294 \uB3D9\uB124 \uAF43\uC9D1\uC774\uC5D0\uC694.", "\uADF8\uB0A0 \uB4E4\uC5B4\uC628 \uAF43\uC73C\uB85C \uB2E4\uBC1C\uC744 \uC5EE\uB294 \uAF43\uC9D1\uC774\uC5D0\uC694.", "\uC120\uBB3C\uC6A9 \uAF43\uB2E4\uBC1C\uC744 \uC815\uC131\uAECF \uB9CC\uB4DC\uB294 \uAF43\uC9D1\uC774\uC5D0\uC694."],
+      covers: ["cover-flower-1", "cover-flower-2", "cover-flower-3", "cover-flower-4", "cover-flower-5"],
+      conditions: ["\uD3EC\uC7A5\uD574 \uB4DC\uB824\uC694", "\uBA54\uC2DC\uC9C0 \uCE74\uB4DC\uB97C \uB123\uC5B4 \uB4DC\uB824\uC694"],
+      offers: [
+        { title: "\uC5F0\uBD84\uD64D \uD2A4\uB9BD \uD55C \uB2E8", kind: "goods", price: [15e3, 19e3], unit: "\uB2E8", photos: ["flower-tulip-1", "flower-tulip-2"] },
+        { title: "\uB178\uB780 \uD504\uB9AC\uC9C0\uC544 \uD55C \uB2E8", kind: "goods", price: [12e3, 15e3], unit: "\uB2E8", photos: ["flower-freesia-1"] },
+        { title: "\uC5F0\uBCF4\uB77C \uB9AC\uC2DC\uC548\uC154\uC2A4 \uD55C \uB2E8", kind: "goods", price: [18e3, 21e3], unit: "\uB2E8", photos: ["flower-lisianthus-1"] },
+        { title: "\uC7A5\uBBF8 \uD55C \uB2E8", kind: "goods", price: [15e3, 2e4], unit: "\uB2E8", photos: ["flower-rose-1", "flower-rose-2"] },
+        { title: "\uC791\uC740 \uAF43\uB2E4\uBC1C", kind: "goods", price: [18e3, 25e3], unit: "\uB2E4\uBC1C", menu: "\uC791\uC740 \uAF43\uB2E4\uBC1C", photos: ["flower-bouquet-small-1", "flower-bouquet-small-2"] },
+        { title: "\uC548\uAC1C\uAF43 \uD55C \uB2E8", kind: "goods", price: [1e4, 14e3], unit: "\uB2E8", photos: ["flower-babysbreath-1", "flower-babysbreath-2"] },
+        { title: "\uC218\uAD6D \uD55C \uC1A1\uC774", kind: "goods", price: [9e3, 12e3], unit: "\uC1A1\uC774", photos: ["flower-hydrangea-1", "flower-hydrangea-2"] },
+        { title: "\uC791\uC740 \uD654\uBD84", kind: "goods", price: [8e3, 12e3], unit: "\uAC1C", menu: "\uC791\uC740 \uD654\uBD84", photos: ["plant-small-pot-1", "plant-small-pot-2"] },
+        { title: "\uBBF8\uB2C8 \uAF43\uBC14\uAD6C\uB2C8", kind: "goods", price: [25e3, 32e3], unit: "\uAC1C", photos: ["flower-basket-1", "flower-basket-2"] }
+      ],
+      menu: [{ name: "\uB9DE\uCDA4 \uAF43\uB2E4\uBC1C", kind: "preorder", priceKind: "from", price: [3e4, 3e4], description: "\uC6D0\uD558\uB294 \uAF43\uACFC \uC0C9\uC744 \uB9D0\uC500\uD574 \uC8FC\uC138\uC694.", photos: ["flower-bouquet-small-1", "flower-bouquet-small-2"] }]
+    },
+    {
+      id: "hair",
+      category: "hair",
+      weight: 10,
+      suffixes: ["\uD5E4\uC5B4", "\uBBF8\uC6A9\uC2E4", "\uD5E4\uC5B4\uC0B4\uB871", "\uD5E4\uC5B4 \uC2A4\uD29C\uB514\uC624"],
+      intros: ["\uC870\uC6A9\uD788 \uBA38\uB9AC\uB97C \uB2E4\uB4EC\uB294 \uB3D9\uB124 \uBBF8\uC6A9\uC2E4\uC774\uC5D0\uC694.", "\uD55C \uBD84\uC529 \uCC9C\uCC9C\uD788 \uBA38\uB9AC\uB97C \uD558\uB294 \uC791\uC740 \uBBF8\uC6A9\uC2E4\uC774\uC5D0\uC694.", "\uCEE4\uD2B8\uC640 \uC5FC\uC0C9\uC744 \uC798\uD558\uB294 \uB3D9\uB124 \uBBF8\uC6A9\uC2E4\uC774\uC5D0\uC694."],
+      covers: ["cover-hair-1", "cover-hair-2", "cover-hair-3", "cover-hair-4", "cover-hair-5"],
+      conditions: ["\uC0F4\uD478 \uD3EC\uD568", "\uCC98\uC74C \uC624\uC154\uB3C4 \uAD1C\uCC2E\uC544\uC694"],
+      offers: [
+        { title: "\uCEE4\uD2B8 \uBE48 \uC2DC\uAC04", kind: "time_slot", price: [18e3, 25e3], minutes: 40, menu: "\uCEE4\uD2B8", photos: ["hair-cut-1", "hair-cut-2", "hair-cut-3"] },
+        { title: "\uC5FC\uC0C9 \uBE48 \uC2DC\uAC04", kind: "time_slot", price: [6e4, 9e4], minutes: 120, menu: "\uC5FC\uC0C9", photos: ["hair-color-1", "hair-color-2"] },
+        { title: "\uD38C \uBE48 \uC2DC\uAC04", kind: "time_slot", price: [7e4, 1e5], minutes: 150, menu: "\uD38C", photos: ["hair-perm-1", "hair-perm-2"] },
+        { title: "\uB450\uD53C \uCF00\uC5B4 \uBE48 \uC2DC\uAC04", kind: "time_slot", price: [3e4, 45e3], minutes: 50, photos: ["hair-scalp-1", "hair-scalp-2"] },
+        { title: "\uB4DC\uB77C\uC774 \uC2A4\uD0C0\uC77C\uB9C1 \uBE48 \uC2DC\uAC04", kind: "time_slot", price: [15e3, 22e3], minutes: 30, photos: ["hair-styling-1", "hair-styling-2"] }
+      ],
+      menu: []
+    },
+    {
+      id: "yoga",
+      category: "yoga",
+      weight: 5,
+      suffixes: ["\uC694\uAC00", "\uC694\uAC00 \uC2A4\uD29C\uB514\uC624", "\uC694\uAC00\uC6D0"],
+      intros: ["\uC791\uC740 \uC778\uC6D0\uC73C\uB85C \uC218\uC5C5\uD558\uB294 \uC694\uAC00 \uC2A4\uD29C\uB514\uC624\uC608\uC694.", "\uD587\uBE5B \uB4DC\uB294 \uBC29\uC5D0\uC11C \uC694\uAC00\uB97C \uD574\uC694.", "\uCC98\uC74C \uD558\uB294 \uBD84\uB3C4 \uD3B8\uD558\uAC8C \uC624\uB294 \uC694\uAC00\uC6D0\uC774\uC5D0\uC694."],
+      covers: ["cover-yoga-1", "cover-yoga-2", "cover-yoga-3", "cover-yoga-4"],
+      conditions: ["\uB9E4\uD2B8 \uBE4C\uB824 \uB4DC\uB824\uC694", "\uCC98\uC74C\uC774\uC5B4\uB3C4 \uAD1C\uCC2E\uC544\uC694"],
+      offers: [
+        { title: "\uC694\uAC00 \uC218\uC5C5 \uBE48\uC790\uB9AC", kind: "seat", price: [15e3, 22e3], unit: "\uBA85", minutes: 60, menu: "\uC694\uAC00 1\uD68C \uC218\uC5C5", photos: ["yoga-class-1", "yoga-class-2", "yoga-class-3"] },
+        { title: "\uC544\uCE68 \uC694\uAC00 \uBE48\uC790\uB9AC", kind: "seat", price: [15e3, 2e4], unit: "\uBA85", minutes: 50, photos: ["yoga-morning-1", "yoga-morning-2"] },
+        { title: "\uBA85\uC0C1 \uC218\uC5C5 \uBE48\uC790\uB9AC", kind: "seat", price: [12e3, 18e3], unit: "\uBA85", minutes: 40, photos: ["yoga-meditation-1", "yoga-meditation-2"] }
+      ],
+      menu: []
+    },
+    {
+      id: "pilates",
+      category: "pilates",
+      weight: 6,
+      suffixes: ["\uD544\uB77C\uD14C\uC2A4", "\uD544\uB77C\uD14C\uC2A4 \uC2A4\uD29C\uB514\uC624"],
+      intros: ["\uAE30\uAD6C\uC640 \uB9E4\uD2B8 \uC218\uC5C5\uC744 \uD558\uB294 \uD544\uB77C\uD14C\uC2A4 \uC2A4\uD29C\uB514\uC624\uC608\uC694.", "\uC801\uC740 \uC778\uC6D0\uC73C\uB85C \uC790\uC138\uB97C \uBD10 \uB4DC\uB9AC\uB294 \uACF3\uC774\uC5D0\uC694."],
+      covers: ["cover-pilates-1", "cover-pilates-2", "cover-pilates-3", "cover-pilates-4"],
+      conditions: ["\uCC98\uC74C\uC774\uC5B4\uB3C4 \uAD1C\uCC2E\uC544\uC694", "\uBBF8\uB044\uB7FC \uBC29\uC9C0 \uC591\uB9D0\uC744 \uCC59\uACA8 \uC624\uC138\uC694"],
+      offers: [
+        { title: "\uAE30\uAD6C \uD544\uB77C\uD14C\uC2A4 \uBE48\uC790\uB9AC", kind: "seat", price: [25e3, 35e3], unit: "\uBA85", minutes: 50, menu: "\uAE30\uAD6C \uD544\uB77C\uD14C\uC2A4", photos: ["pilates-reformer-1", "pilates-reformer-2", "pilates-reformer-3"] },
+        { title: "\uB9E4\uD2B8 \uD544\uB77C\uD14C\uC2A4 \uBE48\uC790\uB9AC", kind: "seat", price: [18e3, 25e3], unit: "\uBA85", minutes: 50, menu: "\uB9E4\uD2B8 \uD544\uB77C\uD14C\uC2A4", photos: ["pilates-mat-1", "pilates-mat-2", "pilates-mat-3"] }
+      ],
+      menu: []
+    },
+    {
+      id: "pottery",
+      category: "class",
+      weight: 5,
+      suffixes: ["\uACF5\uBC29", "\uB3C4\uC608 \uACF5\uBC29", "\uC138\uB77C\uBBF9"],
+      intros: ["\uD759\uC73C\uB85C \uADF8\uB987\uC744 \uBE5A\uB294 \uC791\uC740 \uB3C4\uC608 \uACF5\uBC29\uC774\uC5D0\uC694.", "\uCEF5\uACFC \uC811\uC2DC\uB97C \uC9C1\uC811 \uB9CC\uB4DC\uB294 \uACF5\uBC29\uC774\uC5D0\uC694."],
+      covers: ["cover-pottery-1", "cover-pottery-2", "cover-pottery-3"],
+      conditions: ["\uC55E\uCE58\uB9C8 \uBE4C\uB824 \uB4DC\uB824\uC694", "\uCC98\uC74C\uC774\uC5B4\uB3C4 \uAD1C\uCC2E\uC544\uC694"],
+      offers: [
+        { title: "\uB3C4\uC790\uAE30 \uD074\uB798\uC2A4 \uBE48\uC790\uB9AC", kind: "seat", price: [35e3, 45e3], unit: "\uBA85", minutes: 120, menu: "\uB3C4\uC790\uAE30 \uC6D0\uB370\uC774 \uD074\uB798\uC2A4", photos: ["class-pottery-1", "class-pottery-2"] },
+        { title: "\uBB3C\uB808 \uCCB4\uD5D8 \uBE48\uC790\uB9AC", kind: "seat", price: [4e4, 5e4], unit: "\uBA85", minutes: 90, menu: "\uBB3C\uB808 \uCCB4\uD5D8", photos: ["class-wheel-1", "class-wheel-2"] }
+      ],
+      menu: []
+    },
+    {
+      id: "leather",
+      category: "class",
+      weight: 3,
+      suffixes: ["\uAC00\uC8FD \uACF5\uBC29", "\uB808\uB354"],
+      intros: ["\uAC00\uC8FD \uC18C\uD488\uC744 \uC9C1\uC811 \uB9CC\uB4E4\uC5B4 \uBCF4\uB294 \uACF5\uBC29\uC774\uC5D0\uC694."],
+      covers: ["cover-leather-1", "cover-leather-2"],
+      conditions: ["\uC7AC\uB8CC\uB97C \uBAA8\uB450 \uC900\uBE44\uD574 \uB4DC\uB824\uC694", "\uCC98\uC74C\uC774\uC5B4\uB3C4 \uAD1C\uCC2E\uC544\uC694"],
+      offers: [{ title: "\uAC00\uC8FD \uCE74\uB4DC\uC9C0\uAC11 \uB9CC\uB4E4\uAE30", kind: "seat", price: [4e4, 5e4], unit: "\uBA85", minutes: 120, menu: "\uAC00\uC8FD \uCE74\uB4DC\uC9C0\uAC11 \uB9CC\uB4E4\uAE30", photos: ["class-leather-1", "class-leather-2"] }],
+      menu: []
+    },
+    {
+      id: "candle",
+      category: "class",
+      weight: 3,
+      suffixes: ["\uD5A5\uCD08 \uACF5\uBC29", "\uCE94\uB4E4"],
+      intros: ["\uC88B\uC544\uD558\uB294 \uD5A5\uC73C\uB85C \uCD08\uB97C \uB9CC\uB4DC\uB294 \uACF5\uBC29\uC774\uC5D0\uC694."],
+      covers: ["cover-candle-1", "cover-candle-2"],
+      conditions: ["\uC7AC\uB8CC\uB97C \uBAA8\uB450 \uC900\uBE44\uD574 \uB4DC\uB824\uC694", "\uCC98\uC74C\uC774\uC5B4\uB3C4 \uAD1C\uCC2E\uC544\uC694"],
+      offers: [{ title: "\uD5A5\uCD08 \uB9CC\uB4E4\uAE30", kind: "seat", price: [32e3, 4e4], unit: "\uBA85", minutes: 90, menu: "\uD5A5\uCD08 \uB9CC\uB4E4\uAE30", photos: ["class-candle-1", "class-candle-2"] }],
+      menu: []
+    },
+    {
+      id: "painting",
+      category: "class",
+      weight: 3,
+      suffixes: ["\uD654\uC2E4", "\uC544\uD2C0\uB9AC\uC5D0", "\uADF8\uB9BC \uC791\uC5C5\uC2E4"],
+      intros: ["\uADF8\uB9BC\uC744 \uCC98\uC74C \uADF8\uB9AC\uB294 \uBD84\uB3C4 \uC624\uB294 \uC791\uC740 \uD654\uC2E4\uC774\uC5D0\uC694."],
+      covers: ["cover-painting-1", "cover-painting-2"],
+      conditions: ["\uC7AC\uB8CC\uB97C \uBAA8\uB450 \uC900\uBE44\uD574 \uB4DC\uB824\uC694", "\uCC98\uC74C\uC774\uC5B4\uB3C4 \uAD1C\uCC2E\uC544\uC694"],
+      offers: [{ title: "\uC218\uCC44\uD654 \uC6D0\uB370\uC774", kind: "seat", price: [28e3, 35e3], unit: "\uBA85", minutes: 90, menu: "\uC218\uCC44\uD654 \uC6D0\uB370\uC774", photos: ["class-watercolor-1", "class-watercolor-2"] }],
+      menu: []
+    },
+    {
+      id: "flowerclass",
+      category: "class",
+      weight: 3,
+      suffixes: ["\uAF43 \uACF5\uBC29", "\uD50C\uB77C\uC6CC \uD074\uB798\uC2A4"],
+      intros: ["\uC81C\uCCA0 \uAF43\uC73C\uB85C \uAF43\uAF42\uC774\uB97C \uBC30\uC6B0\uB294 \uACF5\uBC29\uC774\uC5D0\uC694."],
+      covers: ["cover-flowerclass-1", "cover-flowerclass-2"],
+      conditions: ["\uAF43\uACFC \uB3C4\uAD6C\uB97C \uC900\uBE44\uD574 \uB4DC\uB824\uC694", "\uCC98\uC74C\uC774\uC5B4\uB3C4 \uAD1C\uCC2E\uC544\uC694"],
+      offers: [{ title: "\uAF43\uAF42\uC774 \uC6D0\uB370\uC774", kind: "seat", price: [45e3, 55e3], unit: "\uBA85", minutes: 90, menu: "\uAF43\uAF42\uC774 \uC6D0\uB370\uC774", photos: ["class-flower-1", "class-flower-2"] }],
+      menu: []
+    },
+    {
+      id: "baking",
+      category: "class",
+      weight: 2,
+      suffixes: ["\uBCA0\uC774\uD0B9 \uC2A4\uD29C\uB514\uC624", "\uCFE0\uD0B9 \uD074\uB798\uC2A4"],
+      intros: ["\uCFE0\uD0A4\uC640 \uBA38\uD540\uC744 \uD568\uAED8 \uAD7D\uB294 \uBCA0\uC774\uD0B9 \uAD50\uC2E4\uC774\uC5D0\uC694."],
+      covers: ["cover-baking-1", "cover-baking-2"],
+      conditions: ["\uC7AC\uB8CC\uB97C \uBAA8\uB450 \uC900\uBE44\uD574 \uB4DC\uB824\uC694", "\uAD6C\uC6B4 \uAC83\uC740 \uAC00\uC838\uAC00\uC694"],
+      offers: [{ title: "\uCFE0\uD0A4 \uAD7D\uAE30 \uD074\uB798\uC2A4", kind: "seat", price: [35e3, 45e3], unit: "\uBA85", minutes: 120, menu: "\uCFE0\uD0A4 \uAD7D\uAE30 \uD074\uB798\uC2A4", photos: ["class-baking-1"] }],
+      menu: []
+    },
+    {
+      id: "ring",
+      category: "class",
+      weight: 2,
+      suffixes: ["\uBC18\uC9C0 \uACF5\uBC29", "\uBA54\uD0C8 \uACF5\uBC29"],
+      intros: ["\uC740\uBC18\uC9C0\uB97C \uC9C1\uC811 \uB450\uB4DC\uB824 \uB9CC\uB4DC\uB294 \uACF5\uBC29\uC774\uC5D0\uC694."],
+      covers: ["cover-ring-1", "cover-ring-2"],
+      conditions: ["\uC7AC\uB8CC\uB97C \uBAA8\uB450 \uC900\uBE44\uD574 \uB4DC\uB824\uC694", "\uCC98\uC74C\uC774\uC5B4\uB3C4 \uAD1C\uCC2E\uC544\uC694"],
+      offers: [{ title: "\uC740\uBC18\uC9C0 \uB9CC\uB4E4\uAE30", kind: "seat", price: [45e3, 6e4], unit: "\uBA85", minutes: 120, menu: "\uC740\uBC18\uC9C0 \uB9CC\uB4E4\uAE30", photos: ["class-ring-1"] }],
+      menu: []
+    },
+    {
+      id: "knit",
+      category: "class",
+      weight: 2,
+      suffixes: ["\uB728\uAC1C \uACF5\uBC29", "\uB2C8\uD305"],
+      intros: ["\uC2E4\uACFC \uBC14\uB298\uB85C \uC791\uC740 \uC18C\uD488\uC744 \uB728\uB294 \uACF5\uBC29\uC774\uC5D0\uC694."],
+      covers: ["cover-knit-1", "cover-knit-2"],
+      conditions: ["\uC2E4\uACFC \uBC14\uB298\uC744 \uBE4C\uB824 \uB4DC\uB824\uC694", "\uCC98\uC74C\uC774\uC5B4\uB3C4 \uAD1C\uCC2E\uC544\uC694"],
+      offers: [{ title: "\uB728\uAC1C \uC6D0\uB370\uC774", kind: "seat", price: [3e4, 38e3], unit: "\uBA85", minutes: 120, menu: "\uB728\uAC1C \uC6D0\uB370\uC774", photos: ["class-knit-1"] }],
+      menu: []
+    },
+    {
+      id: "stay",
+      category: "stay",
+      weight: 3,
+      suffixes: ["\uC2A4\uD14C\uC774", "\uAC8C\uC2A4\uD2B8\uD558\uC6B0\uC2A4"],
+      intros: ["\uACE8\uBAA9 \uC548 \uC791\uC740 \uC219\uC18C\uC608\uC694.", "\uC870\uC6A9\uD788 \uD558\uB8FB\uBC24 \uC26C\uC5B4 \uAC00\uB294 \uC791\uC740 \uC219\uC18C\uC608\uC694."],
+      covers: ["cover-stay-1", "cover-stay-2", "cover-stay-3"],
+      conditions: ["\uC785\uC2E4 \uC624\uD6C4, \uD1F4\uC2E4 \uB2E4\uC74C \uB0A0 \uC624\uC804", "2\uBA85\uAE4C\uC9C0"],
+      offers: [{ title: "\uC624\uB298 \uBC24 \uBE48 \uAC1D\uC2E4", kind: "room", price: [5e4, 8e4], unit: "\uC2E4", detail: "\uAE30\uC900 2\uC778", menu: "2\uC778\uC2E4", photos: ["stay-room-1", "stay-room-2", "stay-room-3"] }],
+      menu: []
+    },
+    {
+      id: "practice",
+      category: "space",
+      weight: 3,
+      suffixes: ["\uC5F0\uC2B5\uC2E4", "\uC74C\uC545 \uC5F0\uC2B5\uC2E4"],
+      intros: ["\uC2DC\uAC04 \uB2E8\uC704\uB85C \uBE4C\uB824 \uC4F0\uB294 \uC791\uC740 \uC5F0\uC2B5\uC2E4\uC774\uC5D0\uC694."],
+      covers: ["cover-practice-1", "cover-practice-2"],
+      conditions: ["1\uC2DC\uAC04 \uB2E8\uC704\uB85C \uBE4C\uB824\uC694"],
+      offers: [{ title: "\uC5F0\uC2B5\uC2E4 2\uC2DC\uAC04", kind: "time_slot", price: [12e3, 18e3], minutes: 120, photos: ["space-practice-1", "space-practice-2"] }],
+      menu: []
+    },
+    {
+      id: "photo",
+      category: "space",
+      weight: 2,
+      suffixes: ["\uCD2C\uC601 \uC2A4\uD29C\uB514\uC624", "\uC2A4\uD29C\uB514\uC624"],
+      intros: ["\uC2DC\uAC04 \uB2E8\uC704\uB85C \uBE4C\uB824 \uC4F0\uB294 \uC791\uC740 \uCD2C\uC601 \uC2A4\uD29C\uB514\uC624\uC608\uC694."],
+      covers: ["cover-photo-1", "cover-photo-2"],
+      conditions: ["1\uC2DC\uAC04 \uB2E8\uC704\uB85C \uBE4C\uB824\uC694", "\uC870\uBA85\uC744 \uD568\uAED8 \uC368\uC694"],
+      offers: [{ title: "\uCD2C\uC601 \uC2A4\uD29C\uB514\uC624 2\uC2DC\uAC04", kind: "time_slot", price: [3e4, 45e3], minutes: 120, photos: ["space-photo-1"] }],
+      menu: []
+    }
+  ];
+
+  // src/features/explore/demoTown.ts
+  var TOWN_ID_PREFIX = "town-";
+  var SCALE2 = 1e4;
+  function seedOf(text2) {
+    let h = 2166136261;
+    for (let i = 0; i < text2.length; i++) {
+      h ^= text2.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function rngOf(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = a + 1831565813 >>> 0;
+      let t7 = a;
+      t7 = Math.imul(t7 ^ t7 >>> 15, t7 | 1);
+      t7 ^= t7 + Math.imul(t7 ^ t7 >>> 7, t7 | 61);
+      return ((t7 ^ t7 >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function intIn(r, min, max) {
+    return min + Math.floor(r() * (max - min + 1));
+  }
+  function pick(r, list) {
+    return list[Math.floor(r() * list.length)];
+  }
+  function weighted(r, list) {
+    const total = list.reduce((s, x2) => s + x2.w, 0);
+    let x = r() * total;
+    for (const e of list) {
+      x -= e.w;
+      if (x < 0) return e.item;
+    }
+    return list[list.length - 1].item;
+  }
+  function storeCountRange(dongName) {
+    if (dongName.endsWith("\uBA74")) return [1, 2];
+    if (dongName.endsWith("\uC74D")) return [3, 5];
+    return [6, 9];
+  }
+  function spread(dongName, hLat, hLng) {
+    const cap = dongName.endsWith("\uBA74") ? 3e-3 : 6e-3;
+    return { lat: Math.min(hLat * 0.6, cap), lng: Math.min(hLng * 0.6, cap * 1.25) };
+  }
+  function roundPrice(v) {
+    const step = v < 2e4 ? 500 : 1e3;
+    return Math.max(step, Math.round(v / step) * step);
+  }
+  var DISCOUNTS = [0.2, 0.25, 0.3, 0.35, 0.4];
+  function leastUsed(r, keys, have, used) {
+    const ok2 = keys.filter((k2) => have.has(k2));
+    if (ok2.length === 0) return null;
+    const min = Math.min(...ok2.map((k2) => used.get(k2) ?? 0));
+    const best = ok2.filter((k2) => (used.get(k2) ?? 0) === min);
+    const k = pick(r, best);
+    used.set(k, (used.get(k) ?? 0) + 1);
+    return k;
+  }
+  function offerReady(o, have) {
+    return o.photos.some((k) => have.has(k));
+  }
+  function timesFor(r, kind, minutes) {
+    const upcoming = r() < 0.2;
+    if (kind === "preorder") {
+      const start2 = upcoming ? intIn(r, 30, 240) : -intIn(r, 30, 300);
+      const end2 = intIn(r, 600, 900);
+      const us2 = end2 + intIn(r, 60, 120);
+      return { startMin: start2, endMin: end2, usageStartMin: us2, usageEndMin: us2 + 60 };
+    }
+    if (kind === "goods") {
+      const start2 = upcoming ? intIn(r, 20, 180) : -intIn(r, 5, 150);
+      const end2 = Math.max(start2 + 30, intIn(r, 30, 300));
+      return { startMin: start2, endMin: end2, usageEndMin: end2 + intIn(r, 15, 45) };
+    }
+    if (kind === "room") {
+      const start2 = upcoming ? intIn(r, 30, 180) : -intIn(r, 30, 240);
+      const end2 = Math.max(start2 + 60, intIn(r, 120, 360));
+      const us2 = end2 + intIn(r, 30, 90);
+      return { startMin: start2, endMin: end2, usageStartMin: us2, usageEndMin: us2 + 960 };
+    }
+    const start = upcoming ? intIn(r, 20, 180) : -intIn(r, 10, 180);
+    const end = Math.max(start + 20, intIn(r, 20, 240));
+    const us = end + intIn(r, 10, 30);
+    return { startMin: start, endMin: end, usageStartMin: us, usageEndMin: us + (minutes ?? 60) };
+  }
+  function quantityFor(r, kind) {
+    if (kind === "goods") return intIn(r, 1, 8);
+    if (kind === "preorder") return intIn(r, 3, 10);
+    if (kind === "seat") return intIn(r, 1, 4);
+    if (kind === "room") return intIn(r, 1, 2);
+    return 1;
+  }
+  function themeWeights(r, themes) {
+    return themes.map((t7) => ({ item: t7, w: t7.weight * (0.4 + r() * 1.2) }));
+  }
+  function dongAt(index) {
+    const d = DONG[index];
+    if (!d) return null;
+    const [, name, lat, lng, hLat, hLng] = d;
+    return { index, name, lat: lat / SCALE2, lng: lng / SCALE2, hLat: hLat / SCALE2, hLng: hLng / SCALE2 };
+  }
+  function townStoresOfDong(index, have) {
+    const d = dongAt(index);
+    if (!d) return [];
+    const themes = TOWN_THEMES.filter((t7) => t7.offers.some((o) => offerReady(o, have)));
+    if (themes.length === 0) return [];
+    const r = rngOf(seedOf(`${DONG[index][0]}:${d.name}`));
+    const [lo, hi] = storeCountRange(d.name);
+    const count = intIn(r, lo, hi);
+    const weights = themeWeights(r, themes);
+    const sp = spread(d.name, d.hLat, d.hLng);
+    const usedPhotos = /* @__PURE__ */ new Map();
+    const usedNames = /* @__PURE__ */ new Set();
+    let wordAt = Math.floor(r() * NAME_WORDS.length);
+    const out = [];
+    for (let k = 0; k < count; k++) {
+      const theme = weighted(r, weights);
+      let name = "";
+      for (let tries = 0; tries < NAME_WORDS.length; tries++) {
+        const cand = `${NAME_WORDS[wordAt % NAME_WORDS.length]} ${pick(r, theme.suffixes)}`;
+        wordAt += 1 + Math.floor(r() * 3);
+        if (!usedNames.has(cand)) {
+          name = cand;
+          break;
+        }
+      }
+      usedNames.add(name);
+      const id = `${TOWN_ID_PREFIX}${index}-${k}`;
+      const latitude = d.lat + (r() * 2 - 1) * sp.lat;
+      const longitude = d.lng + (r() * 2 - 1) * sp.lng;
+      const cover2 = leastUsed(r, theme.covers, have, usedPhotos);
+      const ready = theme.offers.filter((o) => offerReady(o, have));
+      const want = Math.min(ready.length, weighted(r, [{ item: 1, w: 35 }, { item: 2, w: 40 }, { item: 3, w: 25 }]));
+      const chosen = [];
+      const pool2 = [...ready];
+      while (chosen.length < want && pool2.length > 0) chosen.push(pool2.splice(Math.floor(r() * pool2.length), 1)[0]);
+      const items2 = [];
+      const offers = chosen.map((spec) => {
+        const photo2 = leastUsed(r, spec.photos, have, usedPhotos);
+        const regular = spec.price ? roundPrice(spec.price[0] + r() * (spec.price[1] - spec.price[0])) : null;
+        const offer = regular != null ? Math.round(regular * (1 - pick(r, DISCOUNTS)) / 100) * 100 : null;
+        let itemIndex = null;
+        if (spec.menu) {
+          itemIndex = items2.length;
+          items2.push({
+            name: spec.menu,
+            kind: spec.kind,
+            priceKind: regular == null ? "varies" : spec.kind === "time_slot" || spec.kind === "room" ? "from" : "fixed",
+            basePrice: regular,
+            description: null,
+            saleUnit: spec.kind === "goods" || spec.kind === "preorder" ? null : spec.unit ?? null,
+            unitDetail: spec.detail ?? null,
+            durationMinutes: spec.minutes ?? null,
+            photo: photo2
+          });
+        }
+        const conds = theme.conditions.filter(() => r() < 0.5);
+        return {
+          title: spec.title,
+          kind: spec.kind,
+          offer,
+          regular,
+          benefit: spec.benefit ?? null,
+          ...timesFor(r, spec.kind, spec.minutes),
+          conditions: conds,
+          quantity: quantityFor(r, spec.kind),
+          ...spec.unit ? { unit: spec.unit } : {},
+          ...spec.detail ? { detail: spec.detail } : {},
+          photo: photo2,
+          itemIndex
+        };
+      });
+      for (const m of theme.menu) {
+        if (r() < 0.5) continue;
+        const photo2 = leastUsed(r, m.photos, have, usedPhotos);
+        if (!photo2) continue;
+        items2.push({
+          name: m.name,
+          kind: m.kind,
+          priceKind: m.priceKind,
+          basePrice: m.price ? roundPrice(m.price[0] + r() * (m.price[1] - m.price[0])) : null,
+          description: m.description ?? null,
+          saleUnit: m.unit ?? null,
+          unitDetail: m.unitDetail ?? null,
+          durationMinutes: m.minutes ?? null,
+          photo: photo2
+        });
+      }
+      const firstPublicHoursAgo = r() < 0.12 ? intIn(r, 2, 300) : null;
+      out.push({ id, name, category: theme.category, theme: theme.id, latitude, longitude, intro: pick(r, theme.intros), cover: cover2, offers, items: items2, areaName: d.name, firstPublicHoursAgo });
+    }
+    return out;
+  }
+  function dongsTouching(bounds) {
+    const out = [];
+    for (let i = 0; i < DONG.length; i++) {
+      const d = DONG[i];
+      const lat = d[2] / SCALE2;
+      const lng = d[3] / SCALE2;
+      const sp = spread(d[1], d[4] / SCALE2, d[5] / SCALE2);
+      if (lat + sp.lat < bounds.minLat || lat - sp.lat > bounds.maxLat) continue;
+      if (lng + sp.lng < bounds.minLng || lng - sp.lng > bounds.maxLng) continue;
+      out.push(i);
+    }
+    return out;
+  }
+  var cache = /* @__PURE__ */ new WeakMap();
+  function cachedDong(index, have) {
+    let m = cache.get(have);
+    if (!m) {
+      m = /* @__PURE__ */ new Map();
+      cache.set(have, m);
+    }
+    let v = m.get(index);
+    if (!v) {
+      v = townStoresOfDong(index, have);
+      m.set(index, v);
+    }
+    return v;
+  }
+  function townStoresIn(bounds, have) {
+    const out = [];
+    for (const i of dongsTouching(bounds)) {
+      for (const s of cachedDong(i, have)) {
+        if (s.latitude >= bounds.minLat && s.latitude <= bounds.maxLat && s.longitude >= bounds.minLng && s.longitude <= bounds.maxLng) out.push(s);
+      }
+    }
+    return out;
+  }
+  function isTownId(id) {
+    return id.startsWith(TOWN_ID_PREFIX);
+  }
+  function townStoreById(id, have) {
+    const m = /^town-(\d+)-(\d+)$/.exec(id);
+    if (!m) return null;
+    return cachedDong(Number(m[1]), have)[Number(m[2])] ?? null;
+  }
+  var THEME_HOURS = {
+    bakery: [["07:30", "08:00", "09:00"], ["20:00", "21:00", "22:00"]],
+    cafe: [["09:00", "10:00", "11:00"], ["21:00", "22:00"]],
+    cake: [["10:00", "11:00", "12:00"], ["20:00", "21:00"]],
+    flower: [["09:00", "10:00"], ["20:00", "21:00"]],
+    hair: [["10:00"], ["20:00", "21:00"]],
+    yoga: [["06:30", "07:00"], ["22:00"]],
+    pilates: [["06:30", "07:00"], ["22:00"]],
+    pottery: [["10:00", "11:00"], ["21:00", "22:00"]],
+    leather: [["11:00"], ["21:00"]],
+    candle: [["11:00"], ["21:00"]],
+    painting: [["10:00", "11:00"], ["21:00"]],
+    flowerclass: [["10:00", "11:00"], ["21:00"]],
+    baking: [["10:00", "11:00"], ["21:00"]],
+    ring: [["11:00"], ["21:00"]],
+    knit: [["11:00"], ["21:00"]],
+    practice: [["09:00", "10:00"], ["22:00", "23:00"]],
+    photo: [["09:00", "10:00"], ["21:00", "22:00"]]
+  };
+  function townStoreHours(id, have) {
+    const t7 = townStoreById(id, have);
+    const h = t7 ? THEME_HOURS[t7.theme] : void 0;
+    if (!t7 || !h) return null;
+    const r = rngOf(seedOf(`${id}:hours`));
+    return { open: pick(r, h[0]), close: pick(r, h[1]), closedWeekdays: [] };
+  }
+  function townOfferById(id, have) {
+    const m = /^(town-\d+-\d+)-o(\d+)$/.exec(id);
+    if (!m) return null;
+    const store2 = townStoreById(m[1], have);
+    const index = Number(m[2]) - 1;
+    const offer = store2?.offers[index];
+    return store2 && offer ? { store: store2, offer, index } : null;
+  }
+  function townItemById(id, have) {
+    const m = /^(town-\d+-\d+)-i(\d+)$/.exec(id);
+    if (!m) return null;
+    const store2 = townStoreById(m[1], have);
+    const item = store2?.items[Number(m[2]) - 1];
+    return store2 && item ? { store: store2, item } : null;
+  }
+
   // src/features/find/findModel.ts
   var PARTY_MAX = 8;
   var DAY_END = 24 * 60;
@@ -26184,8 +28940,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     if (!h || wd == null) return null;
     return { open: h.open, close: h.close, closedDay: h.closedWeekdays.includes(wd) };
   }
-  function demoStoreVisit(storeId, overrides = {}) {
-    const h = DEMO_STORE_HOURS[storeId];
+  function demoStoreVisit(storeId, overrides = {}, fallback = null) {
+    const h = DEMO_STORE_HOURS[storeId] ?? fallback;
     if (!h) return null;
     const week = [0, 1, 2, 3, 4, 5, 6].map((d) => h.closedWeekdays.includes(d) ? "closed" : { open: h.open, close: h.close, breaks: [] });
     const special = Object.entries(overrides[storeId] ?? {}).filter(([date]) => demoRegularDay(storeId, date)?.closedDay === false).map(([date, close]) => ({ date, open: h.open, close, note: "" }));
@@ -26793,6 +29549,29 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     if (c.latitude === CENTER.latitude && c.longitude === CENTER.longitude) return;
     CENTER = Object.freeze({ latitude: c.latitude, longitude: c.longitude });
   }
+  var TOWN_ON = false;
+  var TOWN_AREA = null;
+  function setDemoTown(on) {
+    TOWN_ON = on;
+  }
+  function setDemoTownArea(b) {
+    TOWN_AREA = b;
+  }
+  function townIn(bounds) {
+    return TOWN_ON && bounds ? townStoresIn(bounds, TOWN_PHOTO_KEYS) : [];
+  }
+  function townStore(id) {
+    return TOWN_ON ? townStoreById(id, TOWN_PHOTO_KEYS) : null;
+  }
+  function demoTownHours(id) {
+    return TOWN_ON ? townStoreHours(id, TOWN_PHOTO_KEYS) : null;
+  }
+  function townPhoto(key) {
+    return coverFields(key ? TOWN_PHOTOS[key] : void 0);
+  }
+  function townStoreCover(t7) {
+    return storeCoverFields(t7.cover ? TOWN_PHOTOS[t7.cover] : void 0);
+  }
   var CATEGORIES = [
     { slug: "bakery", name: "\uBCA0\uC774\uCEE4\uB9AC", defaultKind: "goods" },
     { slug: "dessert", name: "\uB514\uC800\uD2B8", defaultKind: "goods" },
@@ -26865,6 +29644,12 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   };
   var DEMO_ITEM_LINKS = { "demo-1-o1": "demo-1-i2", "demo-3-o1": "demo-3-i1", "demo-5-o1": "demo-5-i1", "demo-7-o1": "demo-7-i1" };
   function demoProductCover(id) {
+    if (isTownId(id)) {
+      if (!TOWN_ON) return {};
+      const o = townOfferById(id, TOWN_PHOTO_KEYS);
+      if (o) return townPhoto(o.offer.photo);
+      return townPhoto(townItemById(id, TOWN_PHOTO_KEYS)?.item.photo ?? null);
+    }
     return productCoverLinked(id, DEMO_ITEM_LINKS);
   }
   function demoItems(storeId) {
@@ -27000,6 +29785,35 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
         storeIntro: shortIntroOf(STORE_EXTRAS[s.id]?.intro)
       });
     }
+    for (const t7 of townIn(bounds)) {
+      if (filters.categorySlugs.length > 0 && !filters.categorySlugs.includes(t7.category)) continue;
+      const matching2 = t7.offers.map((o, i) => ({ o, i })).filter(({ o }) => matchesTime(o, filters, now2));
+      const first = matching2[0];
+      if (!first) continue;
+      const rep = first.o;
+      const tt = seedTimes(rep, now2);
+      seeds.push({
+        storeId: t7.id,
+        storeName: t7.name,
+        categorySlug: t7.category,
+        latitude: t7.latitude,
+        longitude: t7.longitude,
+        matchCount: matching2.length,
+        opportunityId: `${t7.id}-o${first.i + 1}`,
+        kind: rep.kind,
+        title: rep.title,
+        offerPrice: rep.offer,
+        regularPrice: rep.regular,
+        benefitText: rep.benefit,
+        startsAt: new Date(tt.starts).toISOString(),
+        endsAt: new Date(tt.ends).toISOString(),
+        coverUrl: null,
+        storeCoverUrl: null,
+        ...townPhoto(rep.photo),
+        ...townStoreCover(t7),
+        storeIntro: shortIntroOf(t7.intro)
+      });
+    }
     const minis = miniPins(now2, CENTER, (o) => matchesFilterTime(o, filters, now2), filters.categorySlugs, PUBLIC_MINISITE_FIXTURES, productCoverTable(), STORE_PHOTOS);
     return [...seeds, ...minis].filter((p) => containsPoint(bounds, p.latitude, p.longitude));
   }
@@ -27015,6 +29829,10 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       if (categorySlugs.length > 0 && !categorySlugs.includes(s.category)) continue;
       if (!containsPoint(bounds, CENTER.latitude + s.dLat, CENTER.longitude + s.dLng)) continue;
       for (const o of [s, ...STORE_EXTRAS[s.id]?.extras ?? []]) out.push(...o.conditions ?? []);
+    }
+    for (const t7 of townIn(bounds)) {
+      if (categorySlugs.length > 0 && !categorySlugs.includes(t7.category)) continue;
+      for (const o of t7.offers) out.push(...o.conditions);
     }
     return out;
   }
@@ -27056,6 +29874,41 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
           ...photosOf(s.id, id),
           sortKey: byStart ? starts : ends,
           quantityRemaining: o.quantity ?? null,
+          saleUnit: o.unit ?? null,
+          unitDetail: o.detail ?? null
+        });
+      });
+    }
+    for (const t7 of townIn(bounds)) {
+      if (filters.categorySlugs.length > 0 && !filters.categorySlugs.includes(t7.category)) continue;
+      t7.offers.forEach((o, i) => {
+        if (kinds.length > 0 && !kinds.includes(o.kind)) return;
+        if (!matchesTime(o, filters, now2)) return;
+        const id = `${t7.id}-o${i + 1}`;
+        const starts = new Date(now2 + o.startMin * 6e4).toISOString();
+        const ends = new Date(now2 + o.endMin * 6e4).toISOString();
+        const at4 = (m) => m == null ? null : new Date(now2 + m * 6e4).toISOString();
+        if (o.conditions.length) conditionsOf.set(id, o.conditions);
+        rows.push({
+          opportunityId: id,
+          storeId: t7.id,
+          storeName: t7.name,
+          categorySlug: t7.category,
+          kind: o.kind,
+          title: o.title,
+          offerPrice: o.offer,
+          regularPrice: o.regular,
+          benefitText: o.benefit,
+          startsAt: starts,
+          endsAt: ends,
+          usageStartsAt: at4(o.usageStartMin),
+          usageEndsAt: at4(o.usageEndMin),
+          coverUrl: null,
+          storeCoverUrl: null,
+          ...townPhoto(o.photo),
+          ...townStoreCover(t7),
+          sortKey: byStart ? starts : ends,
+          quantityRemaining: o.quantity,
           saleUnit: o.unit ?? null,
           unitDetail: o.detail ?? null
         });
@@ -27115,7 +29968,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     }));
   }
   function demoMapStores(bounds, filters) {
-    return demoNeighborhoodStores(serverNowMs()).filter((s) => filters.categorySlugs.length === 0 || filters.categorySlugs.includes(s.categorySlug)).filter((s) => containsPoint(bounds, s.latitude, s.longitude)).map((s) => ({
+    return demoNeighborhoodStores(serverNowMs(), bounds).filter((s) => filters.categorySlugs.length === 0 || filters.categorySlugs.includes(s.categorySlug)).filter((s) => containsPoint(bounds, s.latitude, s.longitude)).map((s) => ({
       storeId: s.storeId,
       storeName: s.storeName,
       categorySlug: s.categorySlug,
@@ -27164,10 +30017,10 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     "demo-quiet-4": 20 * 24
   };
   function demoFirstPublic(storeId, nowMs) {
-    const h = DEMO_FIRST_PUBLIC_HOURS_AGO[storeId];
+    const h = isTownId(storeId) ? townStore(storeId)?.firstPublicHoursAgo ?? void 0 : DEMO_FIRST_PUBLIC_HOURS_AGO[storeId];
     return h == null ? null : nowMs - h * 36e5;
   }
-  function demoNeighborhoodStores(nowMs) {
+  function demoNeighborhoodStores(nowMs, bounds = TOWN_AREA) {
     const isLive = (startsMs, endsMs, quantity) => startsMs <= nowMs && endsMs > nowMs && quantity > 0;
     const seeds = SEEDS.map((s) => {
       const all = [s, ...STORE_EXTRAS[s.id]?.extras ?? []];
@@ -27206,9 +30059,24 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       longitude: CENTER.longitude + f.dLng,
       liveCount: f.opportunities(nowMs).filter((o) => isLive(Date.parse(o.startsAt), Date.parse(o.endsAt), o.quantityRemaining ?? 1)).length
     }));
-    return [...seeds, ...quiet, ...minis];
+    const town = townIn(bounds).map((t7) => ({
+      storeId: t7.id,
+      storeName: t7.name,
+      categorySlug: t7.category,
+      shortIntro: shortIntroOf(t7.intro),
+      coverUrl: null,
+      ...townPhotoAsStore(t7),
+      latitude: t7.latitude,
+      longitude: t7.longitude,
+      liveCount: t7.offers.filter((o) => isLive(nowMs + o.startMin * 6e4, nowMs + o.endMin * 6e4, o.quantity)).length
+    }));
+    return [...seeds, ...quiet, ...minis, ...town];
+  }
+  function townPhotoAsStore(t7) {
+    return townPhoto(t7.cover);
   }
   function demoStore(storeId) {
+    if (isTownId(storeId)) return townStoreDetail(storeId);
     if (storeId.startsWith("mini-")) return minisiteDemoStore(storeId, serverNowMs(), CENTER);
     const q4 = QUIET_STORES.find((x) => x.id === storeId);
     if (q4) {
@@ -27277,6 +30145,60 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       items: demoItems(s.id)
     };
   }
+  function townStoreDetail(storeId) {
+    const t7 = townStore(storeId);
+    if (!t7) return null;
+    const now2 = serverNowMs();
+    const at4 = (m) => m == null ? null : new Date(now2 + m * 6e4).toISOString();
+    return {
+      id: t7.id,
+      name: t7.name,
+      description: t7.intro,
+      roadAddress: null,
+      categoryName: CATEGORIES.find((c) => c.slug === t7.category)?.name ?? null,
+      categorySlug: t7.category,
+      areaName: t7.areaName,
+      latitude: t7.latitude,
+      longitude: t7.longitude,
+      coverUrl: null,
+      ...townPhoto(t7.cover),
+      isDemo: true,
+      opportunities: t7.offers.map((o, i) => ({
+        id: `${t7.id}-o${i + 1}`,
+        kind: o.kind,
+        title: o.title,
+        description: null,
+        offerPrice: o.offer,
+        regularPrice: o.regular,
+        benefitText: o.benefit,
+        quantityRemaining: o.quantity,
+        startsAt: new Date(now2 + o.startMin * 6e4).toISOString(),
+        endsAt: new Date(now2 + o.endMin * 6e4).toISOString(),
+        usageStartsAt: at4(o.usageStartMin),
+        usageEndsAt: at4(o.usageEndMin),
+        conditions: o.conditions,
+        coverUrl: null,
+        ...townPhoto(o.photo),
+        itemId: o.itemIndex == null ? null : `${t7.id}-i${o.itemIndex + 1}`,
+        saleUnit: o.unit ?? null,
+        unitDetail: o.detail ?? null
+      })).filter((o) => Date.parse(o.endsAt) > now2).sort((a, b) => Date.parse(a.endsAt) - Date.parse(b.endsAt)),
+      items: t7.items.map((i, n) => ({
+        id: `${t7.id}-i${n + 1}`,
+        kind: i.kind,
+        name: i.name,
+        description: i.description,
+        priceKind: i.priceKind,
+        basePrice: i.basePrice,
+        saleUnit: i.saleUnit,
+        unitDetail: i.unitDetail,
+        durationMinutes: i.durationMinutes,
+        options: [],
+        coverUrl: null,
+        ...townPhoto(i.photo)
+      }))
+    };
+  }
   function demoSearchDocs() {
     const now2 = serverNowMs();
     const at4 = (m) => new Date(now2 + m * 6e4).toISOString();
@@ -27303,7 +30225,24 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
         })
       };
     });
-    return buildSearchDocs(CATEGORIES, [...seeds, ...miniSearchStores(now2, PUBLIC_MINISITE_FIXTURES, productCoverTable(), STORE_PHOTOS)], now2);
+    const town = townIn(TOWN_AREA).map((t7) => ({
+      storeId: t7.id,
+      name: t7.name,
+      categorySlug: t7.category,
+      ...townStoreCover(t7),
+      opportunities: t7.offers.map((o, i) => ({
+        opportunityId: `${t7.id}-o${i + 1}`,
+        opportunityKind: o.kind,
+        title: o.title,
+        offerPrice: o.offer,
+        regularPrice: o.regular,
+        benefitText: o.benefit,
+        startsAt: at4(o.startMin),
+        endsAt: at4(o.endMin),
+        ...townPhoto(o.photo)
+      }))
+    }));
+    return buildSearchDocs(CATEGORIES, [...seeds, ...miniSearchStores(now2, PUBLIC_MINISITE_FIXTURES, productCoverTable(), STORE_PHOTOS), ...town], now2);
   }
   var DEMO_CENTER = BASE_CENTER;
   function demoSeedSessionInputs() {
@@ -27318,6 +30257,10 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   function demoStorePlace(storeId) {
     const f = PUBLIC_MINISITE_FIXTURES.find((x) => x.id === storeId && x.visibility === "public");
     if (f) return { storeId: f.id, name: f.name, categorySlug: f.categorySlug, latitude: CENTER.latitude + f.dLat, longitude: CENTER.longitude + f.dLng, photo: storeCoverFields(STORE_PHOTOS[f.id]) };
+    if (isTownId(storeId)) {
+      const t7 = townStore(storeId);
+      return t7 ? { storeId: t7.id, name: t7.name, categorySlug: t7.category, latitude: t7.latitude, longitude: t7.longitude, photo: townStoreCover(t7) } : null;
+    }
     const s = SEEDS.find((x) => x.id === storeId) ?? QUIET_STORES.find((x) => x.id === storeId);
     if (!s) return null;
     return {
@@ -27570,7 +30513,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     const error = createStore(null);
     let loadState = "unread";
     let lastGood = null;
-    const pending3 = /* @__PURE__ */ new Map();
+    const pending4 = /* @__PURE__ */ new Map();
     function write(next) {
       const text2 = JSON.stringify(next);
       try {
@@ -27586,13 +30529,13 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       if (r.status === "failed") return "failed";
       let next = r.value ?? EMPTY_SAVED;
       let refused = false;
-      for (const { item, want } of pending3.values()) {
+      for (const { item, want } of pending4.values()) {
         const a = applySavedIntent(next, item, want);
         next = a.state;
         refused = refused || a.refused;
       }
-      const hadPending = pending3.size > 0;
-      pending3.clear();
+      const hadPending = pending4.size > 0;
+      pending4.clear();
       if (r.source === "main") lastGood = r.text;
       state.set(next);
       const needsWrite = hadPending || r.source === "tmp" || r.source === "prev" || r.brokenBackup != null;
@@ -27635,8 +30578,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
         }
         state.set(a.state);
         if (loadState !== "ok") {
-          pending3.delete(key);
-          pending3.set(key, { item, want });
+          pending4.delete(key);
+          pending4.set(key, { item, want });
           error.set("read");
           return;
         }
@@ -29275,11 +32218,31 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
 
   // tools/rn_preview/stubs/expo-location.js
   var Accuracy = { Balanced: 3 };
+  var DENIED = { status: "denied", granted: false };
+  var GRANTED = { status: "granted", granted: true };
+  function useBrowser() {
+    return typeof window !== "undefined" && window.__pvTry === true && typeof navigator !== "undefined" && !!navigator.geolocation;
+  }
+  function browserPosition() {
+    return new Promise(
+      (resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 15e3, maximumAge: 6e4 })
+    );
+  }
+  var pending = null;
   async function requestForegroundPermissionsAsync() {
-    return { status: "denied", granted: false };
+    if (!useBrowser()) return DENIED;
+    try {
+      pending = await browserPosition();
+      return GRANTED;
+    } catch (e) {
+      return e && e.code === 1 ? DENIED : GRANTED;
+    }
   }
   async function getCurrentPositionAsync() {
-    throw new Error("\uBBF8\uB9AC\uBCF4\uAE30\uC5D0\uC11C\uB294 \uC704\uCE58\uB97C \uC4F0\uC9C0 \uC54A\uC544\uC694");
+    if (!useBrowser()) throw new Error("\uBBF8\uB9AC\uBCF4\uAE30\uC5D0\uC11C\uB294 \uC704\uCE58\uB97C \uC4F0\uC9C0 \uC54A\uC544\uC694");
+    const p = pending ?? await browserPosition();
+    pending = null;
+    return { coords: { latitude: p.coords.latitude, longitude: p.coords.longitude } };
   }
 
   // src/lib/latestGate.ts
@@ -29472,9 +32435,18 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
 
   // src/features/explore/demoAnchor.ts
   function followAreaWithDemoStores() {
-    const apply = () => setDemoAnchor(areaCenter(areaStore.get()));
+    const applyArea = () => setDemoTownArea(areaBounds(areaStore.get(), radiusStore.get()));
+    const apply = () => {
+      setDemoAnchor(areaCenter(areaStore.get()));
+      applyArea();
+    };
     apply();
-    return areaStore.subscribe(apply);
+    const stopArea = areaStore.subscribe(apply);
+    const stopRadius = radiusStore.subscribe(applyArea);
+    return () => {
+      stopArea();
+      stopRadius();
+    };
   }
 
   // src/features/explore/mapStores.ts
@@ -29780,15 +32752,15 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   // src/features/explore/useExplore.ts
   var FRESH_MS = 6e4;
   var CACHE_LIMIT = 8;
-  var cache = /* @__PURE__ */ new Map();
-  var pending = /* @__PURE__ */ new Map();
+  var cache2 = /* @__PURE__ */ new Map();
+  var pending2 = /* @__PURE__ */ new Map();
   function request(b, f, k, force) {
-    const shared = force ? void 0 : pending.get(k);
+    const shared = force ? void 0 : pending2.get(k);
     if (shared) return shared;
     const req = fetchExplore(b, f);
-    pending.set(k, req);
+    pending2.set(k, req);
     const done2 = () => {
-      if (pending.get(k) === req) pending.delete(k);
+      if (pending2.get(k) === req) pending2.delete(k);
     };
     req.then(done2, done2);
     return req;
@@ -29799,7 +32771,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   function useExplore(bounds, filters) {
     const key = keyOf(bounds, filters);
     const [state, setState] = (0, import_react15.useState)(() => {
-      const hit = cache.get(key);
+      const hit = cache2.get(key);
       return { key, status: hit ? "done" : "loading", result: hit?.result ?? null };
     });
     const seq2 = (0, import_react15.useRef)(0);
@@ -29808,7 +32780,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     latest.current = { bounds, filters, key };
     const load = (0, import_react15.useCallback)((force) => {
       const { bounds: b, filters: f, key: k } = latest.current;
-      const hit = cache.get(k);
+      const hit = cache2.get(k);
       if (!force && hit && Date.now() - hit.at < FRESH_MS) {
         setState({ key: k, status: "done", result: hit.result });
         return Promise.resolve();
@@ -29820,12 +32792,12 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       return request(b, f, k, force).then((result) => {
         if (id !== seq2.current) return;
         inflight.current = null;
-        cache.delete(k);
-        cache.set(k, { result, at: Date.now() });
-        while (cache.size > CACHE_LIMIT) {
-          const oldest = cache.keys().next().value;
+        cache2.delete(k);
+        cache2.set(k, { result, at: Date.now() });
+        while (cache2.size > CACHE_LIMIT) {
+          const oldest = cache2.keys().next().value;
           if (oldest === void 0) break;
-          cache.delete(oldest);
+          cache2.delete(oldest);
         }
         if (result.kind === "pins") rememberPositions(result.pins);
         setState({ key: k, status: "done", result });
@@ -30146,7 +33118,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   }
 
   // src/features/discover/discoverRequest.ts
-  var pending2 = null;
+  var pending3 = null;
   function makeDiscoverRequest(r) {
     const out = {
       source: r.source,
@@ -30163,7 +33135,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     return out;
   }
   function requestDiscover(r) {
-    pending2 = makeDiscoverRequest(r);
+    pending3 = makeDiscoverRequest(r);
   }
   function requestDiscoverCategory(categorySlug) {
     requestDiscoverCategories(categorySlug ? [categorySlug] : []);
@@ -30172,11 +33144,11 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     requestDiscover({ source: "home", categorySlugs: [...categorySlugs], time: null, kinds: [] });
   }
   function peekDiscoverRequest() {
-    return pending2;
+    return pending3;
   }
   function takeDiscoverRequest() {
-    const r = pending2;
-    pending2 = null;
+    const r = pending3;
+    pending3 = null;
     return r;
   }
   var conditionsPending = false;
@@ -31188,7 +34160,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     if (exploreRoute(bounds) !== "pins") throw areaTooLarge2();
     if (deps3.dataSource === "demo") {
       const now2 = deps3.nowMs();
-      return demoNewStores(deps3.demoStores(now2), deps3.demoFirstPublic, bounds, now2, limit);
+      return demoNewStores(deps3.demoStores(now2, bounds), deps3.demoFirstPublic, bounds, now2, limit);
     }
     const { data: data2, error } = await deps3.db().rpc("explore_new_stores", newStoresArgs(bounds, limit));
     if (error) throw error;
@@ -33446,9 +36418,9 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   var FIND_CATEGORIES = [...SESSION_CATEGORIES, ...PICKUP_CATEGORIES];
   function timeModeOf(selected) {
     const { slugs } = findCategoriesOf(selected);
-    const pick = slugs.filter((s) => PICKUP_CATEGORIES.includes(s)).length;
-    if (slugs.length > 0 && pick === slugs.length) return "pickup";
-    if (pick === 0) return "range";
+    const pick2 = slugs.filter((s) => PICKUP_CATEGORIES.includes(s)).length;
+    if (slugs.length > 0 && pick2 === slugs.length) return "pickup";
+    if (pick2 === 0) return "range";
     return "both";
   }
   function storePlace(storeId) {
@@ -36476,12 +39448,12 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   // src/features/explore/useStoreIntro.ts
   var import_react53 = __toESM(require_react());
   var FRESH_MS5 = 5 * 6e4;
-  var cache2 = /* @__PURE__ */ new Map();
+  var cache3 = /* @__PURE__ */ new Map();
   function useStoreIntro(storeId, given, enabled = true) {
     const [got, setGot] = (0, import_react53.useState)(null);
     (0, import_react53.useEffect)(() => {
       if (!enabled || given != null) return;
-      const hit = cache2.get(storeId);
+      const hit = cache3.get(storeId);
       if (hit && Date.now() - hit.at < FRESH_MS5) {
         setGot({ id: storeId, intro: hit.intro });
         return;
@@ -36489,7 +39461,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       let alive = true;
       fetchStoreDetail(storeId).then((d) => {
         const intro = shortIntroOf(d?.description);
-        cache2.set(storeId, { at: Date.now(), intro });
+        cache3.set(storeId, { at: Date.now(), intro });
         if (alive) setGot({ id: storeId, intro });
       }).catch(() => void 0);
       return () => {
@@ -36499,7 +39471,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     if (!enabled) return null;
     if (given != null) return given;
     if (got?.id === storeId) return got.intro;
-    return cache2.get(storeId)?.intro ?? null;
+    return cache3.get(storeId)?.intro ?? null;
   }
 
   // src/features/explore/StorePreviewCard.tsx
@@ -43732,8 +46704,8 @@ ${breakText(r.spec.breaks)}` : "");
       );
     };
     if (shopEnabledFor(store2) && kind === "minisite" && minisitePlan?.status === "ok") {
-      const pick = (k) => minisitePlan.blocks.find((b) => b.kind === k) ?? null;
-      return renderShop(minisitePlan, { team: pick("team"), schedule: pick("schedule"), news: pick("news") });
+      const pick2 = (k) => minisitePlan.blocks.find((b) => b.kind === k) ?? null;
+      return renderShop(minisitePlan, { team: pick2("team"), schedule: pick2("schedule"), news: pick2("news") });
     }
     if (kind === "minisite" && store2.minisite && minisitePlan?.status === "ok") {
       return /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(import_jsx_runtime76.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(
@@ -43782,7 +46754,7 @@ ${breakText(r.spec.breaks)}` : "");
       opportunities: store2.opportunities,
       demoBuild: env.dataSource === "demo",
       // 예시 가게의 예시 영업시간(찾기의 닫는 시각과 같은 값). 서버 가게는 아직 영업시간이 없다
-      visit: env.dataSource === "demo" && store2.isDemo ? demoStoreVisit(store2.id, demoEdits) : null
+      visit: env.dataSource === "demo" && store2.isDemo ? demoStoreVisit(store2.id, demoEdits, demoTownHours(store2.id)) : null
     });
     const generalPlan = planMinisite(general.store, general.settings, general.content, minisiteNowMs, "public");
     if (generalPlan.status !== "ok") return null;
@@ -43910,7 +46882,7 @@ ${breakText(r.spec.breaks)}` : "");
     const previewStatus = edit && invalid === "ok" ? statusLine3(storeId, applyClose(edits, edit, regular.close), nowMs) : null;
     const items2 = (0, import_react79.useMemo)(() => loadSessions(nowMs).filter((s) => s.rule === "pickup" && s.kind !== "storeOnly"), [nowMs, edits]);
     const impact = edit && invalid === "ok" ? editImpact(edit, items2, demoPromises(nowMs)) : null;
-    const pick = (label, on, onPress, testID) => /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+    const pick2 = (label, on, onPress, testID) => /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
       Pressable,
       {
         onPress,
@@ -43958,7 +46930,7 @@ ${breakText(r.spec.breaks)}` : "");
       /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(ScrollView, { contentContainerStyle: styles31.content, children: [
         /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { style: styles31.group, children: ko.sellerDemo.who }),
         /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(View, { style: styles31.chips, children: Object.keys(ACTORS).map(
-          (k) => pick(ko.sellerDemo.actors[k] ?? k, actorKey === k, () => {
+          (k) => pick2(ko.sellerDemo.actors[k] ?? k, actorKey === k, () => {
             setActorKey(k);
             reset();
             setNote(null);
@@ -43966,7 +46938,7 @@ ${breakText(r.spec.breaks)}` : "");
         ) }),
         /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { style: styles31.group, children: ko.sellerDemo.store }),
         /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(View, { style: styles31.chips, children: [MY_STORE, OTHER_STORE].map(
-          (id) => pick(`${id === MY_STORE ? ko.sellerDemo.mine : ko.sellerDemo.other} \xB7 ${storePlace(id)?.name ?? id}`, storeId === id, () => {
+          (id) => pick2(`${id === MY_STORE ? ko.sellerDemo.mine : ko.sellerDemo.other} \xB7 ${storePlace(id)?.name ?? id}`, storeId === id, () => {
             setStoreId(id);
             reset();
             setNote(null);
@@ -44002,7 +46974,7 @@ ${breakText(r.spec.breaks)}` : "");
         editing && allowed.ok && !regular.closedDay ? /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(View, { style: styles31.panel, testID: "seller-edit", children: [
           /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { style: styles31.panelTitle, children: ko.sellerDemo.editTitle }),
           /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { style: styles31.hint, children: ko.sellerDemo.editHint }),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(View, { style: styles31.chips, children: CLOSES.map((c) => pick(ko.sellerDemo.closeChip(c), draft2 === c, () => setDraft(c), `seller-close-${c}`)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(View, { style: styles31.chips, children: CLOSES.map((c) => pick2(ko.sellerDemo.closeChip(c), draft2 === c, () => setDraft(c), `seller-close-${c}`)) }),
           invalid && invalid !== "ok" ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { style: styles31.hint, children: ko.sellerDemo.invalid[invalid] }) : null,
           previewStatus ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Text, { style: styles31.preview, testID: "seller-preview", children: ko.sellerDemo.preview(previewStatus) }) : null,
           impact ? /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(View, { style: styles31.impact, testID: "seller-impact", children: [
@@ -46715,7 +49687,7 @@ ${breakText(r.spec.breaks)}` : "");
     const palette = usePalette();
     const styles31 = rowStyles(palette);
     const cell = Math.floor((size.previewPhoto * 2 - space.sm * 2) / 3);
-    const pick = (id) => {
+    const pick2 = (id) => {
       if (!list) return;
       const hidden = draft2[list].filter((s) => s.visible).length >= PUBLIC_MAX[list];
       manage.edit({ type: "addPhoto", list, photo: PHOTO_POOL.find((p) => p.record.id === id).record });
@@ -46729,7 +49701,7 @@ ${breakText(r.spec.breaks)}` : "");
         return /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(
           Pressable,
           {
-            onPress: () => pick(p.record.id),
+            onPress: () => pick2(p.record.id),
             disabled: !ok2,
             accessibilityRole: "button",
             accessibilityState: { disabled: !ok2 },
@@ -49096,12 +52068,12 @@ ${breakText(r.spec.breaks)}` : "");
     const save = () => {
       setNotice(null);
       setFailed(false);
-      const pending3 = withPendingKeyword(draft2, keywordText);
-      if (pending3.problem) {
-        setKeywordProblem(pending3.problem);
+      const pending4 = withPendingKeyword(draft2, keywordText);
+      if (pending4.problem) {
+        setKeywordProblem(pending4.problem);
         return;
       }
-      const draft22 = pending3.draft;
+      const draft22 = pending4.draft;
       if (draft22 !== draft2) {
         setDraft(draft22);
         setKeywordText("");
@@ -53265,9 +56237,15 @@ ${second}`;
     });
   }
 
+  // src/features/explore/demoTownStart.ts
+  function startDemoTown() {
+    if (env.dataSource === "demo") setDemoTown(true);
+  }
+
   // tools/rn_preview/app-entry.jsx
   var import_jsx_runtime149 = __toESM(require_jsx_runtime());
   var q3 = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+  if (q3.town !== "0") startDemoTown();
   var TRY = window.__pvTry === true;
   function trySize() {
     const bar = document.getElementById("try-bar");
