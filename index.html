@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="28bdba81ba7631aba4b752ef8b743c7c2777adb7"><title>굿데이 체험판</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="42b411c1161281e2e743aa7f91544998c732df3c"><title>굿데이 체험판</title>
 <style>@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(assets/e205ef0a314d9da4.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url(assets/eba1a37734a9c4fe.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(assets/916a62152b7fd08f.otf) format('opentype');}
@@ -18205,7 +18205,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       "div",
       {
         ref: ref2,
-        style: css,
+        style: pan?.touchNone ? { ...css, touchAction: "none", userSelect: "none", WebkitUserSelect: "none" } : css,
         ...a11y(props),
         "data-box-none": pointerEvents === "box-none" ? "" : void 0,
         onPointerDownCapture: pan?.down,
@@ -18699,9 +18699,18 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   var Share = { share: async () => ({ action: "dismissedAction" }) };
   var PanResponder = {
     create: (config) => {
-      if (!config || !config.onStartShouldSetPanResponderCapture) return { panHandlers: {} };
+      if (!config) return { panHandlers: {} };
+      const sheetLike = !config.onStartShouldSetPanResponderCapture && !!(config.onMoveShouldSetPanResponderCapture || config.onMoveShouldSetPanResponder);
+      if (!config.onStartShouldSetPanResponderCapture && !sheetLike) return { panHandlers: {} };
       const st = { down: false, active: false, x0: 0, y0: 0, id: null };
-      const gesture = (e) => ({ dx: e.clientX - st.x0, dy: e.clientY - st.y0, vx: 0, vy: 0, moveX: e.clientX, moveY: e.clientY, x0: st.x0, y0: st.y0, numberActiveTouches: 1 });
+      const gesture = (e) => {
+        const now2 = performance.now();
+        const dt = Math.max(1, now2 - (st.t || now2 - 16));
+        const vy = st.py == null ? 0 : (e.clientY - st.py) / dt;
+        st.t = now2;
+        st.py = e.clientY;
+        return { dx: e.clientX - st.x0, dy: e.clientY - st.y0, vx: 0, vy, moveX: e.clientX, moveY: e.clientY, x0: st.x0, y0: st.y0, numberActiveTouches: 1 };
+      };
       const end = (e, cancel) => {
         if (st.active) {
           if (cancel) config.onPanResponderTerminate?.(e, gesture(e));
@@ -18717,6 +18726,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
           st.x0 = e.clientX;
           st.y0 = e.clientY;
           st.id = e.pointerId;
+          st.t = performance.now();
+          st.py = e.clientY;
         },
         move: (e) => {
           if (!st.down) return;
@@ -18738,6 +18749,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
         up: (e) => end(e, false),
         cancel: (e) => end(e, true)
       };
+      if (sheetLike) ctrl.touchNone = true;
       return { panHandlers: { __pan: ctrl } };
     }
   };
@@ -38816,6 +38828,57 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   // tools/rn_preview/stubs/map.jsx
   var import_react49 = __toESM(require_react());
   var import_jsx_runtime40 = __toESM(require_jsx_runtime());
+  var PRODUCT_KEYS = Object.keys(PRODUCT_PHOTOS).sort();
+  var photoCache = /* @__PURE__ */ new Map();
+  function photoOf(id) {
+    if (photoCache.has(id)) return photoCache.get(id);
+    let src = null;
+    if (isTownId(id)) {
+      const st = townStoreById(id, TOWN_PHOTO_KEYS);
+      const key = st && st.offers[0] && st.offers[0].photo || st && st.items.find((i) => i.photo)?.photo || st && st.cover;
+      src = key && TOWN_PHOTOS[key] ? TOWN_PHOTOS[key].asset : null;
+    } else {
+      const k = PRODUCT_KEYS.find((x) => x.startsWith(id + "-o"));
+      src = k ? PRODUCT_PHOTOS[k].asset : STORE_PHOTOS[id] ? STORE_PHOTOS[id].asset : null;
+    }
+    photoCache.set(id, src);
+    return src;
+  }
+  function worldPx(lat, lng, zoom) {
+    const sc = 256 * Math.pow(2, zoom);
+    const x = (lng + 180) / 360 * sc;
+    const r = lat * Math.PI / 180;
+    const y = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * sc;
+    return { x, y };
+  }
+  function hash(n) {
+    let h = (n | 0) * 2654435761;
+    h ^= h >>> 15;
+    return (h >>> 0) % 1e3 / 1e3;
+  }
+  function Roads({ cam, w, h }) {
+    const c = worldPx(cam.latitude, cam.longitude, cam.zoom);
+    const m = mpp(cam.latitude, cam.zoom);
+    const step = Math.max(26, 140 / m);
+    const x0 = c.x - w / 2, y0 = c.y - h / 2;
+    const cols = [], rows = [], parks = [];
+    const i0 = Math.floor(x0 / step) - 1, i1 = Math.ceil((x0 + w) / step) + 1;
+    const j0 = Math.floor(y0 / step) - 1, j1 = Math.ceil((y0 + h) / step) + 1;
+    for (let i = i0; i <= i1; i++) cols.push({ x: i * step - x0 + (hash(i * 7) - 0.5) * step * 0.25, main: (i % 5 + 5) % 5 === 0 });
+    for (let j = j0; j <= j1; j++) rows.push({ y: j * step - y0 + (hash(j * 13) - 0.5) * step * 0.25, main: (j % 4 + 4) % 4 === 0 });
+    for (let i = i0; i < i1; i++) for (let j = j0; j < j1; j++) if (hash(i * 31 + j * 17) > 0.93) parks.push({ x: i * step - x0 + 6, y: j * step - y0 + 6, s: step - 12 });
+    const thin = Math.max(3, Math.min(7, step / 18));
+    return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)("svg", { width: w, height: h, style: { position: "absolute", inset: 0 }, "aria-hidden": "true", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("rect", { width: w, height: h, fill: "#EFEDE6" }),
+      parks.map((pk, k) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("rect", { x: pk.x, y: pk.y, width: pk.s, height: pk.s, rx: 8, fill: "#DCEAD2" }, "p" + k)),
+      cols.filter((r) => !r.main).map((r, k) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("line", { x1: r.x, y1: 0, x2: r.x, y2: h, stroke: "#FFFFFF", strokeWidth: thin }, "c" + k)),
+      rows.filter((r) => !r.main).map((r, k) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("line", { x1: 0, y1: r.y, x2: w, y2: r.y, stroke: "#FFFFFF", strokeWidth: thin }, "r" + k)),
+      cols.filter((r) => r.main).map((r, k) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("line", { x1: r.x, y1: 0, x2: r.x, y2: h, stroke: "#E4DCC8", strokeWidth: thin * 2.4 }, "cm" + k)),
+      rows.filter((r) => r.main).map((r, k) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("line", { x1: 0, y1: r.y, x2: w, y2: r.y, stroke: "#E4DCC8", strokeWidth: thin * 2.4 }, "rm" + k)),
+      cols.filter((r) => r.main).map((r, k) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("line", { x1: r.x, y1: 0, x2: r.x, y2: h, stroke: "#FBF6EA", strokeWidth: thin * 1.8 }, "cn" + k)),
+      rows.filter((r) => r.main).map((r, k) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("line", { x1: 0, y1: r.y, x2: w, y2: r.y, stroke: "#FBF6EA", strokeWidth: thin * 1.8 }, "rn" + k))
+    ] });
+  }
   var M_PER_DEG_LAT = 111320;
   function mpp(lat, zoom) {
     return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom);
@@ -38836,7 +38899,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     return { latitude: lat, longitude: lng, zoom: Math.min(18, Math.max(5, zoom)) };
   }
   var GooddayMap = (0, import_react49.forwardRef)(function GooddayMap2(props, ref2) {
-    const { initialCamera, markers, onBoundsIdle, onMarkerPress, onMapPress, accessibilityLabel, insets: insets2 } = props;
+    const { initialCamera, markers, onBoundsIdle, onMarkerPress, onMapPress, accessibilityLabel, insets: insets2, myLocation } = props;
     const box2 = (0, import_react49.useRef)(null);
     const [size2, setSize] = (0, import_react49.useState)({ w: 390, h: 700 });
     const [cam, setCam] = (0, import_react49.useState)(initialCamera);
@@ -38851,48 +38914,100 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       const t8 = setTimeout(() => cb.current(boundsOf(cam, size2.w, size2.h), cam), 60);
       return () => clearTimeout(t8);
     }, [cam, size2.w, size2.h]);
+    const drag = (0, import_react49.useRef)(null);
+    const onDown = (e) => {
+      drag.current = { x: e.clientX, y: e.clientY, cam, moved: false, id: e.pointerId };
+    };
+    const onMove = (e) => {
+      const d = drag.current;
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (!d.moved && Math.hypot(dx, dy) < 5) return;
+      if (!d.moved) {
+        d.moved = true;
+        try {
+          box2.current.setPointerCapture(d.id);
+        } catch {
+        }
+      }
+      const m = mpp(d.cam.latitude, d.cam.zoom);
+      setCam({ ...d.cam, latitude: d.cam.latitude + dy * m / M_PER_DEG_LAT, longitude: d.cam.longitude - dx * m / (M_PER_DEG_LAT * Math.cos(d.cam.latitude * Math.PI / 180)) });
+    };
+    const onUp = () => {
+      const d = drag.current;
+      drag.current = null;
+      if (d && d.moved) moved.current = Date.now();
+    };
+    const moved = (0, import_react49.useRef)(0);
     const b = boundsOf(cam, size2.w, size2.h);
     const project = (m) => ({ x: (m.longitude - b.minLng) / (b.maxLng - b.minLng) * size2.w, y: (b.maxLat - m.latitude) / (b.maxLat - b.minLat) * size2.h });
     const sorted = [...markers].sort((a, z) => (a.tone === "selected") - (z.tone === "selected"));
+    const me = myLocation ? project(myLocation) : null;
+    const shown = /* @__PURE__ */ new Set();
+    const placed = [];
+    for (const m of [...sorted].reverse()) {
+      const q4 = project(m);
+      const gap = m.tone === "selected" ? 0 : 78;
+      if (m.tone !== "selected" && (placed.length >= 14 || placed.some((o) => Math.abs(o.x - q4.x) < gap && Math.abs(o.y - q4.y) < gap)) && !(q4.x < -60 || q4.x > size2.w + 60 || q4.y < -20 || q4.y > size2.h + 90)) continue;
+      if (q4.x < -60 || q4.x > size2.w + 60 || q4.y < -20 || q4.y > size2.h + 90) continue;
+      placed.push(q4);
+      shown.add(m.id);
+    }
     return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
       "div",
       {
         ref: box2,
         "aria-label": accessibilityLabel,
-        onClick: () => onMapPress && onMapPress(),
-        style: {
-          position: "absolute",
-          inset: 0,
-          overflow: "hidden",
-          background: "#EEF0EA",
-          zIndex: 0,
-          isolation: "isolate",
-          backgroundImage: "linear-gradient(#E2E5DD 1px, transparent 1px), linear-gradient(90deg, #E2E5DD 1px, transparent 1px)",
-          backgroundSize: "48px 48px"
+        onPointerDown: onDown,
+        onPointerMove: onMove,
+        onPointerUp: onUp,
+        onPointerCancel: onUp,
+        onClick: () => {
+          if (Date.now() - moved.current > 250 && onMapPress) onMapPress();
         },
+        style: { position: "absolute", inset: 0, overflow: "hidden", background: "#EFEDE6", zIndex: 0, isolation: "isolate", touchAction: "none", userSelect: "none" },
         children: [
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Roads, { cam, w: size2.w, h: size2.h }),
           sorted.map((m) => {
             const p = project(m);
+            if (!shown.has(m.id) || p.x < -60 || p.x > size2.w + 60 || p.y < -20 || p.y > size2.h + 90) return null;
             const sel = m.tone === "selected";
+            const press = (e) => {
+              e.stopPropagation();
+              if (Date.now() - moved.current > 250 && onMarkerPress) onMarkerPress(m.id);
+            };
+            if (m.tone === "cluster") {
+              return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(
+                "button",
+                {
+                  "aria-label": m.accessibilityLabel,
+                  onClick: press,
+                  style: { position: "absolute", left: p.x, top: p.y, transform: "translate(-50%, -50%)", minWidth: 40, height: 40, padding: "0 10px", borderRadius: 20, border: "3px solid #fff", background: "#2E2A26", color: "#fff", fontFamily: "Pretendard", fontSize: 14, fontWeight: 700, boxShadow: "0 2px 6px rgba(0,0,0,.25)", cursor: "pointer", zIndex: 1 },
+                  children: m.title
+                },
+                m.id
+              );
+            }
+            const src = photoOf(m.id);
+            const d = sel ? 56 : 42;
             return /* @__PURE__ */ (0, import_jsx_runtime40.jsxs)(
               "button",
               {
                 "aria-label": m.accessibilityLabel,
-                onClick: (e) => {
-                  e.stopPropagation();
-                  onMarkerPress && onMarkerPress(m.id);
-                },
-                style: { position: "absolute", left: p.x, top: p.y, transform: "translate(-50%, -100%)", border: "none", background: "transparent", padding: 0, display: "flex", flexDirection: "column", alignItems: "center", cursor: "pointer", zIndex: sel ? 2 : 1 },
+                onClick: press,
+                style: { position: "absolute", left: p.x, top: p.y, transform: "translate(-50%, -100%)", border: "none", background: "transparent", padding: 0, display: "flex", flexDirection: "column", alignItems: "center", cursor: "pointer", zIndex: sel ? 3 : 1 },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { width: sel ? 30 : 22, height: sel ? 30 : 22, borderRadius: "50%", background: m.tint || "#C9A227", border: "3px solid #fff", boxShadow: "0 1px 3px rgba(0,0,0,.3)" } }),
-                  /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { marginTop: 2, fontFamily: "Pretendard", fontSize: sel ? 13 : 11, fontWeight: sel ? 700 : 500, color: "#222", textShadow: "0 0 3px #fff, 0 0 3px #fff", whiteSpace: "nowrap" }, children: m.title }),
-                  m.subtitle ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { fontFamily: "Pretendard", fontSize: 10, color: "#555", textShadow: "0 0 3px #fff" }, children: m.subtitle }) : null
+                  /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { width: d, height: d, borderRadius: "50%", border: `3px solid ${sel ? "#F7C94C" : "#fff"}`, boxShadow: "0 2px 6px rgba(0,0,0,.25)", overflow: "hidden", background: m.tint || "#C9A227", display: "block" }, children: src ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("img", { src, alt: "", draggable: false, style: { width: "100%", height: "100%", objectFit: "cover", display: "block" } }) : null }),
+                  /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { width: 0, height: 0, borderLeft: "6px solid transparent", borderRight: "6px solid transparent", borderTop: `7px solid ${sel ? "#F7C94C" : "#fff"}`, marginTop: -1 } }),
+                  /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { marginTop: 1, fontFamily: "Pretendard", fontSize: sel ? 13 : 11, fontWeight: sel ? 700 : 600, color: "#2E2A26", textShadow: "0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff", whiteSpace: "nowrap" }, children: m.title }),
+                  sel && m.subtitle ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { fontFamily: "Pretendard", fontSize: 10, color: "#6B6762", textShadow: "0 0 3px #fff, 0 0 3px #fff" }, children: m.subtitle }) : null
                 ]
               },
               m.id
             );
           }),
-          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { position: "absolute", right: 8, bottom: (insets2?.bottom ?? 0) + 6, fontFamily: "Pretendard", fontSize: 10, color: "#7A7F75" }, children: "\uBBF8\uB9AC\uBCF4\uAE30 \uC9C0\uB3C4(\uB3C4\uB85C \uC5C6\uC74C)" })
+          me ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { "aria-hidden": "true", style: { position: "absolute", left: me.x, top: me.y, transform: "translate(-50%, -50%)", width: 44, height: 44, borderRadius: "50%", background: "rgba(66,133,244,.18)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 4, pointerEvents: "none" }, children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { width: 16, height: 16, borderRadius: "50%", background: "#4285F4", border: "3px solid #fff", boxShadow: "0 1px 4px rgba(0,0,0,.3)" } }) }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("span", { style: { position: "absolute", right: 8, bottom: (insets2?.bottom ?? 0) + 6, fontFamily: "Pretendard", fontSize: 10, color: "#6B6762", background: "rgba(255,255,255,.85)", borderRadius: 8, padding: "2px 7px", zIndex: 5 }, children: "\uC608\uC2DC \uC9C0\uB3C4 \xB7 \uAC00\uAC8C\uB3C4 \uC608\uC2DC\uC608\uC694" })
         ]
       }
     );
@@ -41181,11 +41296,11 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   function inviteTokenFrom(input) {
     const text2 = input.trim();
     if (INVITE_TOKEN.test(text2)) return text2;
-    const hash = text2.indexOf("#");
-    if (hash < 0) return null;
-    const before = text2.slice(0, hash);
+    const hash2 = text2.indexOf("#");
+    if (hash2 < 0) return null;
+    const before = text2.slice(0, hash2);
     if (/[?&]token=/.test(before)) return null;
-    for (const part of text2.slice(hash + 1).split("&")) {
+    for (const part of text2.slice(hash2 + 1).split("&")) {
       const eq = part.indexOf("=");
       if (eq > 0 && part.slice(0, eq) === "token") {
         const v = part.slice(eq + 1);
@@ -56750,6 +56865,7 @@ ${second}`;
   var H2 = TRY ? trySize().h : Number(q3.h || 844);
   var fontScale = Number(q3.font || 1);
   if (q3.anim === "1") window.__pvAnimated = true;
+  if (TRY) window.__pvAnimated = true;
   var insets = TRY ? { top: 0, bottom: 0, left: 0, right: 0 } : { top: 47, bottom: 34, left: 0, right: 0 };
   if (q3.now) {
     const fixed = Date.parse(q3.now);
