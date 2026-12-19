@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="be8931bee957d77a7bd9f421387776be274239e0"><title>굿데이 체험판</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="8130fa27023624bff2e6cf2edf4ae4888d8cfded"><title>굿데이 체험판</title>
 <style>@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(assets/e205ef0a314d9da4.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url(assets/eba1a37734a9c4fe.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(assets/916a62152b7fd08f.otf) format('opentype');}
@@ -39035,8 +39035,8 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   function sheetHeights(windowHeight, topInset, bottomInset, fontScale2 = 1) {
     const h = Math.max(windowHeight, 480);
     const scale = Math.min(Math.max(fontScale2, 1), 2);
-    const collapsedBase = Math.round(176 * scale) + bottomInset;
-    const collapsed = Math.round(Math.min(Math.max(h * 0.24, collapsedBase), h * 0.4));
+    const collapsedBase = Math.round(104 * scale) + bottomInset;
+    const collapsed = Math.round(Math.min(collapsedBase, h * 0.4));
     const expanded = Math.max(Math.round(h - topInset - 8), collapsed + 160);
     const middle = Math.round(Math.min(Math.max(h * 0.5, collapsed + 120), expanded - 120));
     return { collapsed, middle, expanded };
@@ -48603,8 +48603,8 @@ ${breakText(r.spec.breaks)}` : "");
     const submitFind = (0, import_react87.useCallback)(() => {
       const q4 = findText.trim();
       if (!q4) return;
-      go(() => router.push({ pathname: "/search", params: { q: q4 } }));
-    }, [findText, go]);
+      go(() => router.push({ pathname: "/search", params: slugs && slugs.length > 0 ? { q: q4, cats: slugs.join(",") } : { q: q4 } }));
+    }, [findText, go, slugs]);
     const listTimes = shown.filters.times.join(",");
     const listKinds = shown.filters.kinds.join(",");
     const openStoreOpportunities = (0, import_react87.useCallback)(
@@ -49078,7 +49078,13 @@ ${breakText(r.spec.breaks)}` : "");
     const go = useNavLock();
     const { width } = useWindowDimensions();
     const params = useLocalSearchParams();
-    const source = (0, import_react88.useMemo)(() => pickSearchSource(env.dataSource, demoSearchDocs), []);
+    const catsKey = typeof params.cats === "string" ? params.cats : "";
+    const source = (0, import_react88.useMemo)(() => {
+      const base2 = pickSearchSource(env.dataSource, demoSearchDocs);
+      const only = new Set(catsKey.split(",").filter(Boolean));
+      if (base2.kind !== "demo" || only.size === 0) return base2;
+      return { ...base2, docs: base2.docs.filter((d) => d.item.kind === "category" ? only.has(d.item.slug) : only.has(d.item.categorySlug)) };
+    }, [catsKey]);
     const [nowMs, setNowMs] = (0, import_react88.useState)(() => serverNowMs());
     (0, import_react88.useEffect)(() => {
       const id = setInterval(() => setNowMs(serverNowMs()), 6e4);
