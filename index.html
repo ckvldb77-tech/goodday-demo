@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="111f4a9dbeec79e2fa68164b86996831fecb3360"><title>굿데이 체험판</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="1dac1f410149908f0bcc818e01748702c78b1033"><title>굿데이 체험판</title>
 <style>@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(assets/e205ef0a314d9da4.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url(assets/eba1a37734a9c4fe.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(assets/916a62152b7fd08f.otf) format('opentype');}
@@ -15473,6 +15473,20 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     }
   });
 
+  // assets/demo/demo-town-flower-bouquet-small-2.jpg
+  var require_demo_town_flower_bouquet_small_2 = __commonJS({
+    "assets/demo/demo-town-flower-bouquet-small-2.jpg"(exports, module) {
+      module.exports = "assets/5bdc8e84f5593b54.jpg";
+    }
+  });
+
+  // assets/demo/demo-town-flower-bouquet-small-2-thumb.jpg
+  var require_demo_town_flower_bouquet_small_2_thumb = __commonJS({
+    "assets/demo/demo-town-flower-bouquet-small-2-thumb.jpg"(exports, module) {
+      module.exports = "assets/f24f7268adeff8ec.jpg";
+    }
+  });
+
   // assets/demo/demo-town-cake-strawberry-slice-1.jpg
   var require_demo_town_cake_strawberry_slice_1 = __commonJS({
     "assets/demo/demo-town-cake-strawberry-slice-1.jpg"(exports, module) {
@@ -16072,20 +16086,6 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
   var require_demo_town_flower_bouquet_small_1_thumb = __commonJS({
     "assets/demo/demo-town-flower-bouquet-small-1-thumb.jpg"(exports, module) {
       module.exports = "assets/793927f1fb1a7f85.jpg";
-    }
-  });
-
-  // assets/demo/demo-town-flower-bouquet-small-2.jpg
-  var require_demo_town_flower_bouquet_small_2 = __commonJS({
-    "assets/demo/demo-town-flower-bouquet-small-2.jpg"(exports, module) {
-      module.exports = "assets/5bdc8e84f5593b54.jpg";
-    }
-  });
-
-  // assets/demo/demo-town-flower-bouquet-small-2-thumb.jpg
-  var require_demo_town_flower_bouquet_small_2_thumb = __commonJS({
-    "assets/demo/demo-town-flower-bouquet-small-2-thumb.jpg"(exports, module) {
-      module.exports = "assets/f24f7268adeff8ec.jpg";
     }
   });
 
@@ -21831,6 +21831,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     "demo-quiet-4": STORE_COVER_PHOTOS.clinicLobby,
     "demo-quiet-15": STORE_COVER_PHOTOS.clinicWaiting
   };
+  var BLOOM_BOUQUET = example(require_demo_town_flower_bouquet_small_2(), require_demo_town_flower_bouquet_small_2_thumb(), { x: 0.5, y: 0.55 });
   var PRODUCT_PHOTOS = {
     "demo-4-o1": AI_PHOTOS.cake,
     "demo-3-o1": AI_PHOTOS.pottery,
@@ -21856,6 +21857,9 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     "demo-2-pk-tulip": EXAMPLE_PHOTOS.blushTulips,
     "demo-2-pk-freesia": EXAMPLE_PHOTOS.yellowFreesias,
     "demo-2-o3": EXAMPLE_PHOTOS.lavenderLisianthus,
+    // 오늘 만개한 꽃다발(창업자 2026-12-20): 할인 카드와 평소 메뉴가 같은 사진
+    "demo-2-o4": BLOOM_BOUQUET,
+    "demo-2-i3": BLOOM_BOUQUET,
     "demo-6-o2": EXAMPLE_PHOTOS.butterCroissant,
     "demo-6-o3": EXAMPLE_PHOTOS.redBeanBun,
     "demo-4-o4": EXAMPLE_PHOTOS.strawberryWholeCake,
@@ -28089,7 +28093,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       ],
       menu: [
         // 오늘 만개한 꽃다발(창업자 2026-12-20): 가장 활짝 핀 꽃으로, 기념일이 아니어도(오늘 받기·예약 주문)
-        { name: "\uC624\uB298 \uB9CC\uAC1C\uD55C \uAF43\uB2E4\uBC1C", always: true, kind: "preorder", priceKind: "from", price: [15e3, 15e3], description: "\uAC00\uC7A5 \uD65C\uC9DD \uD540 \uAF43\uC73C\uB85C \uBB36\uC5B4\uC694. \uAE30\uB150\uC77C\uC774 \uC544\uB2C8\uC5B4\uB3C4 \uC624\uB298\uC744 \uD2B9\uBCC4\uD55C \uB0A0\uB85C \uB9CC\uB4E4\uC5B4 \uBCF4\uC138\uC694. \uC624\uB298 \uBC1B\uAE30\xB7\uC608\uC57D \uC8FC\uBB38 \uBAA8\uB450 \uB3FC\uC694.", photos: ["flower-bouquet-small-2", "flower-bouquet-small-1"] },
+        { name: "\uC624\uB298 \uB9CC\uAC1C\uD55C \uAF43\uB2E4\uBC1C", always: true, deal: { offer: 15e3, regular: 22e3, quantity: 3, unit: "\uB2E4\uBC1C" }, kind: "preorder", priceKind: "from", price: [15e3, 15e3], description: "\uAC00\uC7A5 \uD65C\uC9DD \uD540 \uAF43\uC73C\uB85C \uBB36\uC5B4\uC694. \uAE30\uB150\uC77C\uC774 \uC544\uB2C8\uC5B4\uB3C4 \uC624\uB298\uC744 \uD2B9\uBCC4\uD55C \uB0A0\uB85C \uB9CC\uB4E4\uC5B4 \uBCF4\uC138\uC694. \uC624\uB298 \uBC1B\uAE30\xB7\uC608\uC57D \uC8FC\uBB38 \uBAA8\uB450 \uB3FC\uC694.", photos: ["flower-bouquet-small-2", "flower-bouquet-small-1"] },
         { name: "\uB9DE\uCDA4 \uAF43\uB2E4\uBC1C", kind: "preorder", priceKind: "from", price: [3e4, 3e4], description: "\uC6D0\uD558\uB294 \uAF43\uACFC \uC0C9\uC744 \uB9D0\uC500\uD574 \uC8FC\uC138\uC694.", photos: ["flower-bouquet-small-1", "flower-bouquet-small-2"] }
       ]
     },
@@ -28452,6 +28456,24 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
             durationMinutes: m.minutes ?? null,
             photo: fixed
           });
+          if (m.deal && fixed) {
+            offers.push({
+              title: m.name,
+              kind: "goods",
+              offer: m.deal.offer,
+              regular: m.deal.regular,
+              benefit: null,
+              startMin: -30,
+              endMin: 240,
+              usageEndMin: 270,
+              conditions: [],
+              quantity: m.deal.quantity,
+              ...m.deal.unit ? { unit: m.deal.unit } : {},
+              photo: fixed,
+              itemIndex: items2.length - 1,
+              pinned: true
+            });
+          }
           continue;
         }
         if (r() < 0.5) continue;
@@ -29799,7 +29821,9 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       // 연분홍 튤립 한 단이 이 가게의 첫 기회(대표) — 나머지 두 단은 그대로
       extras: [
         { kind: "goods", title: "\uB178\uB780 \uD504\uB9AC\uC9C0\uC544 \uD55C \uB2E8", offer: 9e3, regular: 14e3, benefit: null, startMin: -20, endMin: 200, quantity: 3, unit: "\uB2E8" },
-        { kind: "goods", title: "\uC5F0\uBCF4\uB77C \uB9AC\uC2DC\uC548\uC154\uC2A4 \uD55C \uB2E8", offer: 14e3, regular: 2e4, benefit: null, startMin: -45, endMin: 160, quantity: 1, unit: "\uB2E8" }
+        { kind: "goods", title: "\uC5F0\uBCF4\uB77C \uB9AC\uC2DC\uC548\uC154\uC2A4 \uD55C \uB2E8", offer: 14e3, regular: 2e4, benefit: null, startMin: -45, endMin: 160, quantity: 1, unit: "\uB2E8" },
+        // 오늘 만개한 꽃다발(창업자 2026-12-20 '할인 제일 위에') — 할인 칸 맨 위. 시작은 튤립보다 앞(홈 대표 기회는 튤립 그대로)
+        { kind: "goods", title: "\uC624\uB298 \uB9CC\uAC1C\uD55C \uAF43\uB2E4\uBC1C", offer: 15e3, regular: 22e3, benefit: null, startMin: -30, endMin: 240, quantity: 3, unit: "\uB2E4\uBC1C" }
       ]
     },
     "demo-3": { intro: "\uD759\uC744 \uB9CC\uC9C0\uBA70 \uADF8\uB987\uC744 \uBE5A\uB294 \uC791\uC740 \uB3C4\uC608 \uACF5\uBC29\uC774\uC5D0\uC694.", extras: [] },
@@ -30228,14 +30252,19 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
           saleUnit: o.unit ?? null,
           unitDetail: o.detail ?? null
         };
-      }).filter((o) => Date.parse(o.endsAt) > now2).concat(demoPickupCards(s.id, now2)).sort((a, b) => Date.parse(a.endsAt) - Date.parse(b.endsAt)).sort((a, b) => Number(PINNED_PICKUP_CARDS.has(b.id)) - Number(PINNED_PICKUP_CARDS.has(a.id))),
+      }).filter((o) => Date.parse(o.endsAt) > now2).concat(demoPickupCards(s.id, now2)).sort((a, b) => Date.parse(a.endsAt) - Date.parse(b.endsAt)).sort((a, b) => pinRank(b.id) - pinRank(a.id)),
       items: demoItems(s.id)
     };
+  }
+  var PINNED_DEMO_OFFERS = /* @__PURE__ */ new Set(["demo-2-o4"]);
+  function pinRank(id) {
+    return PINNED_DEMO_OFFERS.has(id) ? 2 : PINNED_PICKUP_CARDS.has(id) ? 1 : 0;
   }
   function townStoreDetail(storeId) {
     const t8 = townStore(storeId);
     if (!t8) return null;
     const now2 = serverNowMs();
+    const townPinned = new Set(t8.offers.flatMap((o, i) => o.pinned ? [`${t8.id}-o${i + 1}`] : []));
     const at4 = (m) => m == null ? null : new Date(now2 + m * 6e4).toISOString();
     return {
       id: t8.id,
@@ -30269,7 +30298,7 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
         itemId: o.itemIndex == null ? null : `${t8.id}-i${o.itemIndex + 1}`,
         saleUnit: o.unit ?? null,
         unitDetail: o.detail ?? null
-      })).filter((o) => Date.parse(o.endsAt) > now2).sort((a, b) => Date.parse(a.endsAt) - Date.parse(b.endsAt)),
+      })).filter((o) => Date.parse(o.endsAt) > now2).sort((a, b) => Date.parse(a.endsAt) - Date.parse(b.endsAt)).sort((a, b) => Number(townPinned.has(b.id)) - Number(townPinned.has(a.id))),
       items: t8.items.map((i, n) => ({
         id: `${t8.id}-i${n + 1}`,
         kind: i.kind,
