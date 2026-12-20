@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="1dac1f410149908f0bcc818e01748702c78b1033"><title>굿데이 체험판</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="robots" content="noindex"><meta name="goodday-source" content="eed2dd58d84ba60869c0bf778fb92ce620b8d506"><title>굿데이 체험판</title>
 <style>@font-face{font-family:'Pretendard';font-weight:400;font-display:swap;src:url(assets/e205ef0a314d9da4.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url(assets/eba1a37734a9c4fe.otf) format('opentype');}
 @font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(assets/916a62152b7fd08f.otf) format('opentype');}
@@ -18838,6 +18838,16 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
     if (meters < 1e3) return { unit: "m", value: Math.max(10, Math.round(meters / 10) * 10) };
     return { unit: "km", value: Math.round(meters / 100) / 10 };
   }
+  var ROUTE_FACTOR = 1.3;
+  var WALK_M_PER_MIN = 4e3 / 60;
+  var CAR_M_PER_MIN = 2e4 / 60;
+  function travelMinutes(meters) {
+    if (!Number.isFinite(meters) || meters < 0) return null;
+    const route = meters * ROUTE_FACTOR;
+    const walk = Math.max(1, Math.ceil(route / WALK_M_PER_MIN));
+    const car = Math.max(1, Math.ceil(route / CAR_M_PER_MIN));
+    return { walk: walk > 120 ? null : walk, car };
+  }
 
   // src/features/search/searchModel.ts
   var QUERY_MAX = 30;
@@ -19261,6 +19271,11 @@ document.addEventListener('click',function(e){if(moved){e.stopPropagation();e.pr
       infoHours: "\uC601\uC5C5",
       infoAddress: "\uC8FC\uC18C",
       directionsShort: "\uAE38\uCC3E\uAE30",
+      // 영업 중 아래 거리·걸리는 시간(창업자 2026-12-20 — 길찾기에 들어가지 않아도 바로). 직선거리로 어림한 값이라 '직선'·'약'
+      travelFrom: (areaName, nearMe) => nearMe ? "\uB0B4 \uC704\uCE58\uC5D0\uC11C" : `${areaName}\uC5D0\uC11C`,
+      travelDuration: (min) => min < 60 ? `${min}\uBD84` : min % 60 === 0 ? `${min / 60}\uC2DC\uAC04` : `${Math.floor(min / 60)}\uC2DC\uAC04 ${min % 60}\uBD84`,
+      travelLine: (from, dist, walk, car) => `${from} \uC9C1\uC120 ${dist}${walk ? ` \xB7 \uB3C4\uBCF4 \uC57D ${walk}` : ""} \xB7 \uCC28\uB85C \uC57D ${car}`,
+      travelA11y: (from, dist, walk, car) => `${from} \uC9C1\uC120\uAC70\uB9AC ${dist}${walk ? `, \uAC78\uC5B4\uC11C \uC57D ${walk}` : ""}, \uCC28\uB85C \uC57D ${car}. \uC9C1\uC120\uAC70\uB9AC\uB85C \uC5B4\uB9BC\uD55C \uC2DC\uAC04\uC774\uC5D0\uC694`,
       // 가게 화면 머리(EXP-13, 창업자 결정 2026-12-05): 처음엔 사진 위에 뒤로만 + 이름 아래 길찾기·공유·저장 줄,
       // 내려서 그 줄이 가려지면 위가 흰 머리로 바뀌며 가게 이름 + 공유·하트
       actionsLabel: "\uAC00\uAC8C \uBC14\uB85C \uD558\uAE30",
@@ -46220,6 +46235,20 @@ ${breakText(r.spec.breaks)}` : "");
   function ShopView(p) {
     const palette = usePalette();
     const styles31 = (0, import_react76.useMemo)(() => makeStyles35(palette), [palette]);
+    const area = useArea();
+    const travel = (0, import_react76.useMemo)(() => {
+      const { latitude, longitude } = p.store;
+      if (latitude == null || longitude == null) return null;
+      const meters = straightDistanceMeters(areaCenter(area), { latitude, longitude });
+      const d = displayDistance(meters);
+      const t8 = travelMinutes(meters);
+      if (!d || !t8) return null;
+      const from = ko.shop.travelFrom(area.name, area.source === "nearMe");
+      const dist = `${d.value}${d.unit}`;
+      const walk = t8.walk == null ? null : ko.shop.travelDuration(t8.walk);
+      const car = ko.shop.travelDuration(t8.car);
+      return { text: ko.shop.travelLine(from, dist, walk, car), a11y: ko.shop.travelA11y(from, dist, walk, car) };
+    }, [area, p.store]);
     const look = useCategoryLook();
     const orders = useOrders();
     const cart = useCart(p.store.id);
@@ -46363,6 +46392,7 @@ ${breakText(r.spec.breaks)}` : "");
                     /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Text, { style: { color: open ? palette.success : palette.textSecondary }, children: p.status.word }),
                     p.status.rest ? ` \xB7 ${p.status.rest}` : ""
                   ] }),
+                  travel ? /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Text, { style: styles31.travel, accessibilityLabel: travel.a11y, testID: "shop-travel", children: travel.text }) : null,
                   /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(View, { style: styles31.actions, accessibilityLabel: ko.shop.actionsLabel, testID: "shop-actions", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(Pressable, { onPress: p.onShowOnMap, style: styles31.action, accessibilityRole: "button", accessibilityLabel: ko.store.showOnMap, testID: "shop-map", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(AppIcon, { name: "navigation", color: palette.text, size: size.iconSmall + 2 }),
@@ -46678,6 +46708,7 @@ ${breakText(r.spec.breaks)}` : "");
       name: { ...type.screenTitle, color: p.text },
       meta: { ...type.callout, color: p.textSecondary },
       status: { ...type.callout, color: p.text, marginTop: space.sm },
+      travel: { ...type.caption, color: p.textSecondary, marginTop: space.xs },
       actions: { flexDirection: "row", gap: space.sm, marginTop: space.md },
       action: { flex: 1, minHeight: minTouch, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.xs + 2, borderRadius: radius.md, borderWidth: 1, borderColor: p.separator, backgroundColor: p.surface, paddingHorizontal: space.xs },
       actionText: { ...type.buttonSmall, color: p.text },
